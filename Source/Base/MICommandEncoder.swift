@@ -69,7 +69,7 @@ public class MIImageCommandEncoder: MIRenderCommandEncoder
                         throw MIGraphicsError.nullObject
                 }
                 let renderEncoder = try cmdbuf.makingRenderCommandEncoder(descriptor: desc)
-                renderEncoder.label = "my render encoder"
+                renderEncoder.label = "image render encoder"
 
                 // Set the region of the drawable to draw into.
                 renderEncoder.setViewport(super.viewport)
@@ -97,21 +97,39 @@ public class MIImageCommandEncoder: MIRenderCommandEncoder
 
 public class MIAtlasCommandEncoder: MIRenderCommandEncoder
 {
-        public enum AAPLVertexInputIndex: Int {
-                case AAPLVertexInputIndexVertices     = 0
-                case AAPLVertexInputIndexViewportSize = 1
-        }
-
-        public enum AAPLTextureIndex: Int {
-                case AAPLTextureIndexBaseColor = 0
-        }
-
         public override init(view: MTKView, pipelineState pstate: MTLRenderPipelineState){
                 super.init(view: view, pipelineState: pstate)
         }
 
         public override func resize(to newsize: CGSize) -> Bool {
                 return super.resize(to: newsize)
+        }
+
+        private let VertexBufferIndex          = 0
+        private let UniformBufferIndex         = 1
+
+        public func allocate(commandBuffer cmdbuf: MTLCommandBuffer, atrasTexture atlasTex: MTLTexture, uniformBuffer uniformBuf: MTLBuffer, vertexBuffer vertexBuf: MTLBuffer) throws -> MTLRenderCommandEncoder {
+                let view = super.targetView
+                guard let desc = view.currentRenderPassDescriptor, let dev = view.device else {
+                        throw MIGraphicsError.nullObject
+                }
+                let renderEncoder = try cmdbuf.makingRenderCommandEncoder(descriptor: desc)
+                renderEncoder.label = "atlas render encoder"
+
+                // Set the region of the drawable to draw into.
+                renderEncoder.setViewport(super.viewport)
+                renderEncoder.setRenderPipelineState(pipelineState)
+                renderEncoder.setVertexBuffer(vertexBuf,  offset: 0, index: VertexBufferIndex)
+                renderEncoder.setVertexBuffer(uniformBuf, offset: 0, index: UniformBufferIndex)
+                renderEncoder.setFragmentTexture(atlasTex, index: 0)
+
+                // Draw the triangles.
+                //renderEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: vertexBuf.vertexCount)
+
+                // end of encoding
+                renderEncoder.endEncoding()
+
+                return renderEncoder
         }
 }
 

@@ -11,7 +11,7 @@ import Foundation
 
 public extension Vertex2f
 {
-        func make(position pos: CGPoint, coodinate cood: CGPoint) -> Vertex2f {
+        static func make(position pos: CGPoint, coodinate cood: CGPoint) -> Vertex2f {
                 let vpos:  vector_float2 = SIMD2(Float(pos.x ), Float(pos.y ))
                 let vcood: vector_float2 = SIMD2(Float(cood.x), Float(cood.y))
                 return Vertex2f(position: vpos, textureCoordinate: vcood)

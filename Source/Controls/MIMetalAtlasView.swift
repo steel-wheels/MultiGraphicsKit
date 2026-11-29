@@ -20,12 +20,17 @@ open class MIMetalAtlasView: MIMetalView
 {
         typealias FontAtlas = MIAtlasTable.FontAtlas
 
+        private var mPipelineState:     MTLRenderPipelineState?         = nil
         private var mFont               = NSFont.monospacedSystemFont(ofSize: 14.0, weight: .regular)
         private var mFontAtlas          : FontAtlas?    = nil
         private var mText               = MIMetalText()
         private var mAtlasTable         = MIAtlasTable()
-        private var mAtlasTexture       : MTLTexture?   = nil
-        private var mAtlasBuffer        : MTLBuffer?    = nil
+        private var mAtlasTexture       : MTLTexture?                   = nil
+        private var mAtlasBuffer        : MTLBuffer?                    = nil
+        private var mCommandEncoder     : MIAtlasCommandEncoder?        = nil
+        private var mCurrentEncoder     : MTLRenderCommandEncoder?      = nil
+
+        public var text: MIMetalText { get { return mText }}
 
         open override func setup(frame frm: CGRect) {
                 super.setup(frame: frm)
@@ -33,7 +38,9 @@ open class MIMetalAtlasView: MIMetalView
                         let atlas     = try mAtlasTable.allocateFontAtlas(font: mFont)
                         mFontAtlas    = atlas
                         mAtlasTexture = try allocateTexture(image: atlas.cgImage, options: nil)
-                        mAtlasBuffer  = try allocateBuffer(device: self.device, size: atlas.nsImage.size)
+                        let pstate = try MIRenderPipelineState.allocateTextureRenderPipelineState(view: self.metalView, vertexShader: .atlasVertexShader, fragmentShader: .atlasFragmentShader)
+                        mPipelineState = pstate
+                        mCommandEncoder = MIAtlasCommandEncoder(view: self.metalView, pipelineState: pstate)
                 } catch {
                         NSLog("[Error] Failed to allocate mAtlasTexture")
                 }
@@ -53,19 +60,32 @@ open class MIMetalAtlasView: MIMetalView
         }
 
         open override func draw(in view: MTKView) {
-                guard let atlas = mFontAtlas, let atlasBuf = mAtlasBuffer else {
+                guard let atlas = mFontAtlas, let encoder = mCommandEncoder,
+                      let atlasTex = mAtlasTexture, let drawable = view.currentDrawable  else {
                         NSLog("[Error] No font atlas")
                         return
                 }
                 do {
-                        let (uniforms, glyphs) = mText.allocateUniforms(fontAtlas: atlas)
-                        if uniforms.count > 0 && glyphs.count > 0 {
+                        let (uniforms, vertices) = mText.allocateUniforms(fontAtlas: atlas)
+                        if uniforms.count > 0 && vertices.count > 0 {
                                 let uniformBuf = try allocateUniformsBuffer(uniforms: uniforms)
-                                let glyphBuf   = try allocateGlyphParamsBuffer(glyphParams: glyphs)
+                                let vertexBuf  = try allocateVertexBuffer(vertices: vertices)
+                                let dev    = super.device
+                                let cmdq   = try dev.makingCommandQueue()
+                                let cmdbuf = try cmdq.makingCommandBuffer()
+                                mCurrentEncoder = try encoder.allocate(commandBuffer: cmdbuf, atrasTexture: atlasTex, uniformBuffer: uniformBuf, vertexBuffer: vertexBuf)
+                                cmdbuf.present(drawable)
+                                cmdbuf.commit()
                         }
                 } catch {
                         NSLog("[Error] Failed to allocate buffers")
                 }
+        }
+
+        private func allocateAtlasBuffer(device dev: MTLDevice, size: CGSize) throws -> MTLBuffer {
+                // Set up a simple MTLBuffer with vertices which include texture coordinates
+                let quadVertices = QuadVertices2f.allocateFor2DImage(size: size)
+                return try Vertex2f.makeBuffer(device: dev, vertexes: quadVertices)
         }
 
         private func allocateUniformsBuffer(uniforms: Array<Uniforms>) throws -> MTLBuffer {
@@ -77,19 +97,13 @@ open class MIMetalAtlasView: MIMetalView
                 }
         }
 
-        private func allocateGlyphParamsBuffer(glyphParams: Array<GlyphParams>) throws -> MTLBuffer {
-                let len = MemoryLayout<GlyphParams>.stride * glyphParams.count
-                if let buf = self.device.makeBuffer(bytes: glyphParams, length: len, options: .storageModeShared) {
+        private func allocateVertexBuffer(vertices: Array<Vertex2f>) throws -> MTLBuffer {
+                let len = MemoryLayout<Vertex2f>.stride * vertices.count
+                if let buf = self.device.makeBuffer(bytes: vertices, length: len, options: .storageModeShared) {
                         return buf
                 } else {
                         throw MIGraphicsError.objectAllocationFailure("MTLBuffer")
                 }
-        }
-
-        private func allocateBuffer(device dev: MTLDevice, size: CGSize) throws -> MTLBuffer {
-                // Set up a simple MTLBuffer with vertices which include texture coordinates
-                let quadVertices = QuadVertices2f.allocateFor2DImage(size: size)
-                return try Vertex2f.makeBuffer(device: dev, vertexes: quadVertices)
         }
 }
 

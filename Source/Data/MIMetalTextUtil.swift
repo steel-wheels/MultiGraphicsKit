@@ -48,9 +48,9 @@ public extension MIMetalText
                 )
         }
 
-        func allocateUniforms(fontAtlas atlas: FontAtlas) -> (Array<Uniforms>, Array<GlyphParams>) {
+        func allocateUniforms(fontAtlas atlas: FontAtlas) -> (Array<Uniforms>, Array<Vertex2f>) {
                 var result0: Array<Uniforms> = []
-                var result1: Array<GlyphParams> = []
+                var result1: Array<Vertex2f> = []
                 let width  = Float(atlas.cellSize.width)
                 let height = Float(atlas.cellSize.height)
                 var ypos: Float = 0.0
@@ -64,9 +64,8 @@ public extension MIMetalText
                                                                        width: width, height: height,
                                                                        rotation: 0.0)
                                 result0.append(uniform)
-                                /* Glyph Param */
-                                let gparams = MIAtlasTable.glyphParam(for: char.asciiCode)
-                                result1.append(gparams)
+                                let vertices = QuadVertices2f.allocateFor2DImage(size: atlas.cellSize)
+                                result1.append(contentsOf: vertices)
                                 xpos += width
                         }
                         ypos += height

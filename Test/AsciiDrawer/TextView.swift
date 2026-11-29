@@ -10,6 +10,8 @@ import Foundation
 
 public class TextView: MIMetalAtlasView
 {
-
+        open override func setup(frame frm: CGRect) {
+                super.setup(frame: frm)
+        }
 }
 

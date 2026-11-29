@@ -50,13 +50,6 @@ public class MIAtlasTable
                 
         }
 
-        public static func glyphParam(for asciicode: Int) -> GlyphParams {
-                let col  = asciicode % MIAtlasTable.tableColumnNum
-                let row  = asciicode / MIAtlasTable.tableColumnNum
-                return GlyphParams(asciiCode: UInt32(asciicode), atlasColumns: UInt32(col),
-                                   atlasRows: UInt32(row), reserved: 0)
-        }
-
         public func allocateFontAtlas(font: MIFont) throws -> FontAtlas {
                 let cellsize    = MIAtlasTable.atlasCellSize(for: font)
                 let tablewidth  = cellsize.width  * CGFloat(MIAtlasTable.tableColumnNum)
