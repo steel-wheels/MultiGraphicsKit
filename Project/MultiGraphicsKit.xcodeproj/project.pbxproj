@@ -25,8 +25,8 @@
 		059FC11E30AC80CA009B90E3 /* MIAtlasTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC11C30AC80CA009B90E3 /* MIAtlasTable.swift */; };
 		059FC15830B1AADD009B90E3 /* atlasFunctions.metal in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15730B1AADD009B90E3 /* atlasFunctions.metal */; };
 		059FC15930B1AADD009B90E3 /* atlasFunctions.metal in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15730B1AADD009B90E3 /* atlasFunctions.metal */; };
-		059FC15B30B1E712009B90E3 /* MIMetalTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15A30B1E712009B90E3 /* MIMetalTextView.swift */; };
-		059FC15C30B1E712009B90E3 /* MIMetalTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15A30B1E712009B90E3 /* MIMetalTextView.swift */; };
+		059FC15B30B1E712009B90E3 /* MIMetalAtlasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15A30B1E712009B90E3 /* MIMetalAtlasView.swift */; };
+		059FC15C30B1E712009B90E3 /* MIMetalAtlasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15A30B1E712009B90E3 /* MIMetalAtlasView.swift */; };
 		059FC15E30B1E897009B90E3 /* MIMetalText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15D30B1E897009B90E3 /* MIMetalText.swift */; };
 		059FC15F30B1E897009B90E3 /* MIMetalText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15D30B1E897009B90E3 /* MIMetalText.swift */; };
 		059FC16130B1ED5C009B90E3 /* MIMetalTextUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC16030B1ED5C009B90E3 /* MIMetalTextUtil.swift */; };
@@ -144,7 +144,7 @@
 		059FC11C30AC80CA009B90E3 /* MIAtlasTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIAtlasTable.swift; sourceTree = "<group>"; };
 		059FC14030B171D8009B90E3 /* FontAtlas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FontAtlas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		059FC15730B1AADD009B90E3 /* atlasFunctions.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = atlasFunctions.metal; sourceTree = "<group>"; };
-		059FC15A30B1E712009B90E3 /* MIMetalTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIMetalTextView.swift; sourceTree = "<group>"; };
+		059FC15A30B1E712009B90E3 /* MIMetalAtlasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIMetalAtlasView.swift; sourceTree = "<group>"; };
 		059FC15D30B1E897009B90E3 /* MIMetalText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIMetalText.swift; sourceTree = "<group>"; };
 		059FC16030B1ED5C009B90E3 /* MIMetalTextUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIMetalTextUtil.swift; sourceTree = "<group>"; };
 		05AD1D8330826E8E007ACAEC /* MICommandQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MICommandQueue.swift; sourceTree = "<group>"; };
@@ -377,7 +377,7 @@
 			children = (
 				05CEE3883056156300E42808 /* MIMetalView.swift */,
 				05D098CE30A7E94800F5C008 /* MIMetalImageView.swift */,
-				059FC15A30B1E712009B90E3 /* MIMetalTextView.swift */,
+				059FC15A30B1E712009B90E3 /* MIMetalAtlasView.swift */,
 			);
 			path = Controls;
 			sourceTree = "<group>";
@@ -722,7 +722,7 @@
 				059FC15E30B1E897009B90E3 /* MIMetalText.swift in Sources */,
 				05CAFE8530A93C5000B5C89D /* MIPinelineState.swift in Sources */,
 				05D098CF30A7E94800F5C008 /* MIMetalImageView.swift in Sources */,
-				059FC15B30B1E712009B90E3 /* MIMetalTextView.swift in Sources */,
+				059FC15B30B1E712009B90E3 /* MIMetalAtlasView.swift in Sources */,
 				056D646A305ECE8A00FF3C12 /* MIDevice.swift in Sources */,
 				05E0433C3061365400184745 /* MIVectorData.swift in Sources */,
 				050F5A8D30956F76002E4DBF /* MIVertexData.swift in Sources */,
@@ -765,7 +765,7 @@
 				059FC15F30B1E897009B90E3 /* MIMetalText.swift in Sources */,
 				05CAFE8630A93C5000B5C89D /* MIPinelineState.swift in Sources */,
 				05D098D030A7E94800F5C008 /* MIMetalImageView.swift in Sources */,
-				059FC15C30B1E712009B90E3 /* MIMetalTextView.swift in Sources */,
+				059FC15C30B1E712009B90E3 /* MIMetalAtlasView.swift in Sources */,
 				05E0433D3061365400184745 /* MIVectorData.swift in Sources */,
 				056D646B305ECE8A00FF3C12 /* MIDevice.swift in Sources */,
 				050F5A8C30956F76002E4DBF /* MIVertexData.swift in Sources */,

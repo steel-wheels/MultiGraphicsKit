@@ -21,8 +21,8 @@ class ViewController: NSViewController
                 do {
                         let font   = MIFont.monospacedSystemFont(ofSize: 24.0, weight: .regular)
                         let bitmap = MIAtlasTable()
-                        let atras  = try bitmap.allocateFontAtras(font: font)
-                        let image  = atras.nsImage
+                        let atlas  = try bitmap.allocateFontAtlas(font: font)
+                        let image  = atlas.nsImage
                         NSLog("image \(image.size.width) * \(image.size.height)")
 
                         mImageView.image = image

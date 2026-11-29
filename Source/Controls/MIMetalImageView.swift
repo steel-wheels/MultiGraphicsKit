@@ -27,10 +27,11 @@ open class MIMetalImageView: MIMetalView
                         let mview = self.metalView
                         let srcimg = try loadImage(resourceFile: file)
                         let sclimg = MIScalableImage(image: srcimg)
-                        mPipelineState  = try MIRenderPipelineState.allocateTextureRenderPipelineState(view: mview, vertexShader: .imageVertexShader, fragmentShader: .imageFragmentShader)
+                        let pstate = try MIRenderPipelineState.allocateTextureRenderPipelineState(view: mview, vertexShader: .imageVertexShader, fragmentShader: .imageFragmentShader)
+                        mPipelineState  = pstate
                         mTexture        = MIScalableTexture(device: self.device, image: sclimg)
                         mImageBuffer    = MIImageBuffer(device: self.device)
-                        mCommandEncoder = MIImageCommandEncoder(view: mview)
+                        mCommandEncoder = MIImageCommandEncoder(view: mview, pipelineState: pstate)
                 } catch {
                         NSLog("[Error] \(error.localizedDescription)")
                 }
@@ -52,7 +53,7 @@ open class MIMetalImageView: MIMetalView
         }
 
         open override func draw(in view: MTKView) {
-                guard let pstate = mPipelineState, let cmdenc = mCommandEncoder, let imgbuf = mImageBuffer,
+                guard let cmdenc = mCommandEncoder, let imgbuf = mImageBuffer,
                       let tex = mTexture, let drawable = view.currentDrawable else {
                         NSLog("[Error] No texture")
                         return
@@ -61,8 +62,7 @@ open class MIMetalImageView: MIMetalView
                         let dev    = super.device
                         let cmdq   = try dev.makingCommandQueue()
                         let cmdbuf = try cmdq.makingCommandBuffer()
-                        mCurrentEncoder = try cmdenc.allocate(pipelineState: pstate,
-                                                              commandBuffer: cmdbuf,
+                        mCurrentEncoder = try cmdenc.allocate(commandBuffer: cmdbuf,
                                                               imageBuffer: imgbuf,
                                                               texture: try tex.texture())
                         cmdbuf.present(drawable)

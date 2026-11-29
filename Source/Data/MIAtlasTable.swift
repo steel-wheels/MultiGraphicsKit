@@ -57,7 +57,7 @@ public class MIAtlasTable
                                    atlasRows: UInt32(row), reserved: 0)
         }
 
-        public func allocateFontAtras(font: MIFont) throws -> FontAtlas {
+        public func allocateFontAtlas(font: MIFont) throws -> FontAtlas {
                 let cellsize    = MIAtlasTable.atlasCellSize(for: font)
                 let tablewidth  = cellsize.width  * CGFloat(MIAtlasTable.tableColumnNum)
                 let tableheight = cellsize.height * CGFloat(MIAtlasTable.tableRowNum)

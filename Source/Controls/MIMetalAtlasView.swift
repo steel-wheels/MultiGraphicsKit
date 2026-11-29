@@ -1,6 +1,6 @@
 /*
- * @file MIMetalTextView.swift
- * @description Define MIMetalTextView class
+ * @file MIMetalAtlasView.swift
+ * @description Define MIMetalAtlasView class
  * @par Copyright
  *   Copyright (C) 2026 Steel Wheels Project
  */
@@ -16,22 +16,24 @@ import  UIKit
 
 #if os(OSX)
 
-open class MIMetalTextView: MIMetalView
+open class MIMetalAtlasView: MIMetalView
 {
         typealias FontAtlas = MIAtlasTable.FontAtlas
 
         private var mFont               = NSFont.monospacedSystemFont(ofSize: 14.0, weight: .regular)
-        private var mFontAtlas          : FontAtlas? = nil
+        private var mFontAtlas          : FontAtlas?    = nil
         private var mText               = MIMetalText()
         private var mAtlasTable         = MIAtlasTable()
-        private var mAtlasTexture       : MTLTexture? = nil
+        private var mAtlasTexture       : MTLTexture?   = nil
+        private var mAtlasBuffer        : MTLBuffer?    = nil
 
         open override func setup(frame frm: CGRect) {
                 super.setup(frame: frm)
                 do {
-                        let atlas     = try mAtlasTable.allocateFontAtras(font: mFont)
+                        let atlas     = try mAtlasTable.allocateFontAtlas(font: mFont)
                         mFontAtlas    = atlas
                         mAtlasTexture = try allocateTexture(image: atlas.cgImage, options: nil)
+                        mAtlasBuffer  = try allocateBuffer(device: self.device, size: atlas.nsImage.size)
                 } catch {
                         NSLog("[Error] Failed to allocate mAtlasTexture")
                 }
@@ -51,7 +53,7 @@ open class MIMetalTextView: MIMetalView
         }
 
         open override func draw(in view: MTKView) {
-                guard let atlas = mFontAtlas else {
+                guard let atlas = mFontAtlas, let atlasBuf = mAtlasBuffer else {
                         NSLog("[Error] No font atlas")
                         return
                 }
@@ -82,6 +84,12 @@ open class MIMetalTextView: MIMetalView
                 } else {
                         throw MIGraphicsError.objectAllocationFailure("MTLBuffer")
                 }
+        }
+
+        private func allocateBuffer(device dev: MTLDevice, size: CGSize) throws -> MTLBuffer {
+                // Set up a simple MTLBuffer with vertices which include texture coordinates
+                let quadVertices = QuadVertices2f.allocateFor2DImage(size: size)
+                return try Vertex2f.makeBuffer(device: dev, vertexes: quadVertices)
         }
 }
 

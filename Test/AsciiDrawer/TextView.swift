@@ -8,7 +8,7 @@
 import MultiGraphicsKit
 import Foundation
 
-public class TextView: MIMetalTextView
+public class TextView: MIMetalAtlasView
 {
 
 }

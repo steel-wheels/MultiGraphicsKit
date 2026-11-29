@@ -17,40 +17,16 @@ struct RasterizerData
 };
 
 vertex RasterizerData atlasVertexShader(
-    uint vertexID [[vertex_id]],
-    constant Vertex2f *         vertices [[buffer(0)]],
-    constant Uniforms &         uniforms [[buffer(1)]],
-    constant GlyphParams&       glyph    [[buffer(2)]]
+    uint                        vertexID [[vertex_id]],
+    constant Vertex2f*          vertices [[buffer(0)]],
+    constant Uniforms&          uniforms [[buffer(1)]]
 )
 {
     RasterizerData out;
 
-    uint index = glyph.asciiCode ;
-    uint col   = index % glyph.atlasColumns;
-    uint row   = index / glyph.atlasColumns;
-
-    float cellWidth  = 1.0f / float(glyph.atlasColumns) ;
-    float cellHeight = 1.0f / float(glyph.atlasRows) ;
-
-    float u0 = float(col) * cellWidth;
-    float v0 = float(row) * cellHeight;
-    float u1 = u0 + cellWidth;
-    float v1 = v0 + cellHeight;
-
-    float2 uv[6] =
-    {
-        float2(u0,v1),
-        float2(u1,v1),
-        float2(u0,v0),
-
-        float2(u1,v1),
-        float2(u1,v0),
-        float2(u0,v0)
-    };
-
-    out.position = uniforms.mvpMatrix[vertexID] * float4(vertices[vertexID].position, 0.0, 1.0);
-    out.texCoord = uv[vertexID];
-
+    float4 position = float4(vertices[vertexID].position, 0.0f, 1.0f);
+    out.position    = uniforms.mvpMatrix * position;
+    out.texCoord    = vertices[vertexID].textureCoordinate;
     return out;
 }
 
