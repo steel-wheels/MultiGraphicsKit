@@ -26,19 +26,19 @@ open class MIRenderCommandEncoder
 
         public var targetView:    MTKView                { get { return mView            }}
         public var pipelineState: MTLRenderPipelineState { get { return mPipelineState   }}
-        public var currentSize:   CGSize                 { get { return mCurrentSize     }}
+        public var pixelSize:     CGSize                 { get { return mCurrentSize     }}
         public var viewport:      MTLViewport            { get { return mViewport        }}
 
         public var viewportSize: SIMD2<UInt32> { get {
-                return SIMD2(UInt32(currentSize.width), UInt32(currentSize.height))
+                return SIMD2(UInt32(mCurrentSize.width), UInt32(mCurrentSize.height))
         }}
 
-        open func resize(to newsize: CGSize) -> Bool {
+        open func resize(toPixelSize newsize: CGSize) -> Bool {
                 let result: Bool = mCurrentSize == newsize
                 mCurrentSize = newsize
                 mViewport = MTLViewport(originX: 0.0, originY: 0.0,
-                            width:  CGFloat(currentSize.width),
-                            height: CGFloat(currentSize.height),
+                            width:  CGFloat(mCurrentSize.width),
+                            height: CGFloat(mCurrentSize.height),
                             znear: -1.0, zfar: 1.0)
                 return result
         }
@@ -57,10 +57,6 @@ public class MIImageCommandEncoder: MIRenderCommandEncoder
 
         public override init(view: MTKView, pipelineState pstate: MTLRenderPipelineState){
                 super.init(view: view, pipelineState: pstate)
-        }
-
-        public override func resize(to newsize: CGSize) -> Bool {
-                return super.resize(to: newsize)
         }
 
         public func allocate(commandBuffer cmdbuf: MTLCommandBuffer, imageBuffer imgbuf: MIImageBuffer, texture tex: MTLTexture) throws -> MTLRenderCommandEncoder {
@@ -99,10 +95,6 @@ public class MIAtlasCommandEncoder: MIRenderCommandEncoder
 {
         public override init(view: MTKView, pipelineState pstate: MTLRenderPipelineState){
                 super.init(view: view, pipelineState: pstate)
-        }
-
-        public override func resize(to newsize: CGSize) -> Bool {
-                return super.resize(to: newsize)
         }
 
         private let VertexBufferIndex          = 0

@@ -21,10 +21,16 @@ public class TextView: MIMetalAtlasView
                 super.contentSizeUpdated(pointSize: ptsize, pixelSize: pxsize)
 
                 let table = super.asciiText
-                table.put(row: 0, column: 0, character: MIAsciiCharacter(character: "H"))
-                table.put(row: 0, column: 1, character: MIAsciiCharacter(character: "e"))
-                table.put(row: 1, column: 0, character: MIAsciiCharacter(character: "l"))
-                table.put(row: 1, column: 1, character: MIAsciiCharacter(character: "l"))
+                if table.height > 0 && table.width > 0 {
+                        let width  = table.width
+                        let height = table.height
+                        NSLog("update ascii table: w=\(width) h=\(height)")
+                        for h in 0..<width {
+                                for v in 0..<height {
+                                        table.put(row: v, column: h, character: MIAsciiCharacter(character: "*"))
+                                }
+                        }
+                }
         }
 }
 

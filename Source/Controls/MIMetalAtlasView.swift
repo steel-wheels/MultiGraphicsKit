@@ -60,7 +60,7 @@ open class MIMetalAtlasView: MIMetalView
 
                 if let cmdenc = mCommandEncoder {
                         NSLog("resize command encoder")
-                        let _ = cmdenc.resize(to: pxsize)
+                        let _ = cmdenc.resize(toPixelSize: pxsize)
                 } else {
                         NSLog("[Error] No command encoder")
                 }
@@ -73,9 +73,11 @@ open class MIMetalAtlasView: MIMetalView
                         return
                 }
                 do {
-                        let (uniforms, vertices) = MIAsciiText.allocateUniforms(asciiText: mText, fontAtlas: atlas)
-                        if uniforms.count > 0 && vertices.count > 0 {
-                                let uniformBuf = try allocateUniformsBuffer(uniforms: uniforms)
+                        let uniforms = MIAsciiText.allocateUniform(pixelSize: encoder.pixelSize)
+                        let vertices = MIAsciiText.allocateVertices(asciiText: mText, fontAtlas: atlas)
+
+                        if vertices.count > 0 {
+                                let uniformBuf = try allocateUniformsBuffer(uniforms: [uniforms])
                                 let vertexBuf  = try allocateVertexBuffer(vertices: vertices)
                                 let dev    = super.device
                                 let cmdq   = try dev.makingCommandQueue()

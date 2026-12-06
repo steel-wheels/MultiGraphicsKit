@@ -45,7 +45,7 @@ open class MIMetalImageView: MIMetalView
                 do {
                         let _ = try tex.resize(to: pxsize)
                         let _ = try imgbuf.resize(to: pxsize)
-                        let _ = cmdenc.resize(to: pxsize)
+                        let _ = cmdenc.resize(toPixelSize: pxsize)
                         NSLog("drawablePixelSize: \(pxsize.width) x \(pxsize.height)")
                 } catch {
                         NSLog("[Error] \(error.localizedDescription)")
