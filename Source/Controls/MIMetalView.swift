@@ -91,6 +91,18 @@ open class MIMetalView: MIInterfaceView, MTKViewDelegate
 
         /* Delegate function */
         open func draw(in view: MTKView) {
+                /*
+                #if os(OSX)
+                if let win = view.window {
+                        let ptrect  = CGRect(origin: CGPoint.zero, size: mDrawablePointSize)
+                        let pixrect = win.convertToBacking(ptrect)
+                        if pixrect.width != mDrawablePixelSize.width || pixrect.height != mDrawablePixelSize.height {
+                                mDrawablePixelSize = pixrect.size
+                                NSLog("drawablePixelSize: \(mDrawablePixelSize.width) x \(mDrawablePixelSize.height)")
+                        }
+                }
+                #endif
+                 */
                 //NSLog("\(#file) draw")
         }
 

@@ -11,7 +11,6 @@ public enum MIGraphicsError: Error {
         case nullObject
         case objectAllocationFailure(String)    // class name
         case noImageFile(String)                // path of the file
-        case invalidSize
         case convertFailed
 
         public var localizedDescription: String { get {
@@ -23,8 +22,6 @@ public enum MIGraphicsError: Error {
                         result = "Failed to allocate \(clsname)"
                 case .noImageFile(let path):
                         result = "No image file: \(path)"
-                case .invalidSize:
-                        result = "Invalid size"
                 case .convertFailed:
                         result = "Failed to convert"
                 }

@@ -108,9 +108,9 @@ public class MIAtlasCommandEncoder: MIRenderCommandEncoder
         private let VertexBufferIndex          = 0
         private let UniformBufferIndex         = 1
 
-        public func allocate(commandBuffer cmdbuf: MTLCommandBuffer, atrasTexture atlasTex: MTLTexture, uniformBuffer uniformBuf: MTLBuffer, vertexNum: Int, vertexBuffer vertexBuf: MTLBuffer) throws -> MTLRenderCommandEncoder {
+        public func allocate(commandBuffer cmdbuf: MTLCommandBuffer, atrasTexture atlasTex: MTLTexture, uniformBuffer uniformBuf: MTLBuffer, vertexBuffer vertexBuf: MTLBuffer) throws -> MTLRenderCommandEncoder {
                 let view = super.targetView
-                guard let desc = view.currentRenderPassDescriptor else {
+                guard let desc = view.currentRenderPassDescriptor, let dev = view.device else {
                         throw MIGraphicsError.nullObject
                 }
                 let renderEncoder = try cmdbuf.makingRenderCommandEncoder(descriptor: desc)
@@ -124,7 +124,7 @@ public class MIAtlasCommandEncoder: MIRenderCommandEncoder
                 renderEncoder.setFragmentTexture(atlasTex, index: 0)
 
                 // Draw the triangles.
-                renderEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: vertexNum)
+                //renderEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: vertexBuf.vertexCount)
 
                 // end of encoding
                 renderEncoder.endEncoding()
