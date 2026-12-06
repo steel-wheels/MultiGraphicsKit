@@ -14,35 +14,38 @@ import Foundation
 
 public class MIAtlasTable
 {
-        public static let MaxAsciiCode                  = 128
+        public static let MaxAsciiCode: UInt8           = 128
         public static let tableRowNum                   = 16
-        public static let tableColumnNum                = MaxAsciiCode / tableRowNum
+        public static let tableColumnNum                = Int(MaxAsciiCode) / tableRowNum
 
-        public struct GlyphInfo {
-                public let character:  Character
-                public let frame:      CGRect
-                public let uvMin:      CGPoint
-                public let uvMax:      CGPoint
+        public struct Glyph {
+                public let positionInTable: CGPoint
 
-                public init(character: Character, frame: CGRect, uvMin: CGPoint, uvMax: CGPoint) {
-                        self.character = character
-                        self.frame = frame
-                        self.uvMin = uvMin
-                        self.uvMax = uvMax
+                public init(positionInTable pos: CGPoint) {
+                        self.positionInTable = pos
                 }
         }
 
         public struct FontAtlas {
                 public let      nsImage:        MIImage
                 public let      cgImage:        CGImage
-                public let      glyphs:         [Character: GlyphInfo]
+                public let      glyphs:         Array<Glyph>
                 public let      cellSize:       CGSize
 
-                public init(nsImage: MIImage, cgImage: CGImage, glyphs: [Character : GlyphInfo], cellSize: CGSize) {
+                public init(nsImage: MIImage, cgImage: CGImage, glyphs: Array<Glyph>, cellSize: CGSize) {
                         self.nsImage  = nsImage
                         self.cgImage  = cgImage
                         self.glyphs   = glyphs
                         self.cellSize = cellSize
+                }
+
+                public func glyph(for code: UInt8) -> Glyph {
+                        if code < MaxAsciiCode {
+                                let idx = Int(min(code, MaxAsciiCode))
+                                return self.glyphs[idx]
+                        } else {
+                                return self.glyphs[0]
+                        }
                 }
         }
 
@@ -78,8 +81,6 @@ public class MIAtlasTable
                         throw MIGraphicsError.nullObject
                 }
 
-                var glyphmap: [Character: GlyphInfo] = [:]
-
                 NSGraphicsContext.saveGraphicsState()
                 NSGraphicsContext.current = context
 
@@ -93,27 +94,16 @@ public class MIAtlasTable
 
                 clearRect(table: tablerect)
 
+                var glyphs: Array<Glyph> = []
                 for code in 0..<MIAtlasTable.MaxAsciiCode {
-                        let colidx = code % MIAtlasTable.tableColumnNum
-                        let rowidx = code / MIAtlasTable.tableColumnNum
+                        let colidx = Int(code) % MIAtlasTable.tableColumnNum
+                        let rowidx = Int(code) / MIAtlasTable.tableColumnNum
 
                         let xpos = CGFloat(colidx) * cellsize.width
                         let ypos = CGFloat(rowidx) * cellsize.height
 
-                        guard let scalar = UnicodeScalar(code) else {
-                                continue
-                        }
-
-                        let character = Character(scalar)
-
-                        let glyphinfo = drawFont(
-                                xPosition: xpos,
-                                yPosition: ypos,
-                                cellSize: cellsize,
-                                font: font,
-                                character: character
-                        )
-                        glyphmap[character] = glyphinfo
+                        let glyph = Glyph(positionInTable: CGPoint(x: xpos, y: ypos))
+                        glyphs.append(glyph)
                 }
 
                 NSGraphicsContext.restoreGraphicsState()
@@ -135,55 +125,8 @@ public class MIAtlasTable
                 return FontAtlas(
                     nsImage:    image,
                     cgImage:    cgImage,
-                    glyphs:     glyphmap,
+                    glyphs:     glyphs,
                     cellSize:   cellsize
-                )
-        }
-
-        // locked by image
-        private func drawFont(xPosition xpos: CGFloat, yPosition ypos: CGFloat, cellSize cellsize: CGSize, font: MIFont, character char: Character) -> GlyphInfo {
-                let attrs: [NSAttributedString.Key: Any] = [
-                    .font: font,
-                    .foregroundColor: MIColor.white
-                ]
-
-                let str  = String(char)
-                let size = (str as NSString).size(withAttributes: attrs)
-
-                let lineHeight = font.ascender - font.descender
-                let drawPoint = CGPoint(
-                    x: xpos + (cellsize.width - size.width) * 0.5,
-                    y: ypos +
-                       (cellsize.height - lineHeight) * 0.5 -
-                       font.descender
-                )
-
-                (str as NSString).draw(
-                    at: drawPoint,
-                    withAttributes: attrs
-                )
-
-                let frame = CGRect(
-                    x:          xpos,
-                    y:          ypos,
-                    width:      cellsize.width,
-                    height:     cellsize.height
-                )
-
-                let tablewidth  = cellsize.width  * CGFloat(MIAtlasTable.tableColumnNum)
-                let tableheight = cellsize.height * CGFloat(MIAtlasTable.tableRowNum)
-
-                return GlyphInfo(
-                    character: char,
-                    frame: frame,
-                    uvMin: CGPoint(
-                        x: frame.minX / CGFloat(tablewidth),
-                        y: frame.minY / CGFloat(tableheight)
-                    ),
-                    uvMax: CGPoint(
-                        x: frame.maxX / CGFloat(tablewidth),
-                        y: frame.maxY / CGFloat(tableheight)
-                    )
                 )
         }
 

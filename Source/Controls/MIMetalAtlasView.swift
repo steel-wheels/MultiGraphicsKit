@@ -23,14 +23,14 @@ open class MIMetalAtlasView: MIMetalView
         private var mPipelineState:     MTLRenderPipelineState?         = nil
         private var mFont               = NSFont.monospacedSystemFont(ofSize: 14.0, weight: .regular)
         private var mFontAtlas          : FontAtlas?    = nil
-        private var mText               = MIMetalText()
+        private var mText               = MIAsciiText(width: 1, height: 1)
         private var mAtlasTable         = MIAtlasTable()
         private var mAtlasTexture       : MTLTexture?                   = nil
         private var mAtlasBuffer        : MTLBuffer?                    = nil
         private var mCommandEncoder     : MIAtlasCommandEncoder?        = nil
         private var mCurrentEncoder     : MTLRenderCommandEncoder?      = nil
 
-        public var text: MIMetalText { get { return mText }}
+        public var asciiText: MIAsciiText { get { return mText }}
 
         open override func setup(frame frm: CGRect) {
                 super.setup(frame: frm)
@@ -57,6 +57,13 @@ open class MIMetalAtlasView: MIMetalView
                 let height = Int(ptsize.height / cellSize.height)
                 NSLog("metal: width=\(width), height=\(height)")
                 mText.resize(width: width, height: height)
+
+                if let cmdenc = mCommandEncoder {
+                        NSLog("resize command encoder")
+                        let _ = cmdenc.resize(to: pxsize)
+                } else {
+                        NSLog("[Error] No command encoder")
+                }
         }
 
         open override func draw(in view: MTKView) {
@@ -66,14 +73,14 @@ open class MIMetalAtlasView: MIMetalView
                         return
                 }
                 do {
-                        let (uniforms, vertices) = mText.allocateUniforms(fontAtlas: atlas)
+                        let (uniforms, vertices) = MIAsciiText.allocateUniforms(asciiText: mText, fontAtlas: atlas)
                         if uniforms.count > 0 && vertices.count > 0 {
                                 let uniformBuf = try allocateUniformsBuffer(uniforms: uniforms)
                                 let vertexBuf  = try allocateVertexBuffer(vertices: vertices)
                                 let dev    = super.device
                                 let cmdq   = try dev.makingCommandQueue()
                                 let cmdbuf = try cmdq.makingCommandBuffer()
-                                mCurrentEncoder = try encoder.allocate(commandBuffer: cmdbuf, atrasTexture: atlasTex, uniformBuffer: uniformBuf, vertexBuffer: vertexBuf)
+                                mCurrentEncoder = try encoder.allocate(commandBuffer: cmdbuf, atrasTexture: atlasTex, uniformBuffer: uniformBuf, vertexNum: vertices.count,vertexBuffer: vertexBuf)
                                 cmdbuf.present(drawable)
                                 cmdbuf.commit()
                         }
