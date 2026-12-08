@@ -42,7 +42,7 @@ typedef struct
 } Vertex2f ;
 
 typedef struct {
-    matrix_float4x4 mvpMatrix;
+    vector_uint2 viewportSize;
 } Uniforms;
 
 #endif /* MIGraphicsType_h */
