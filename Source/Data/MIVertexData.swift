@@ -54,5 +54,27 @@ public class QuadVertices2f
 
         public static var vertexCount: Int = 6
 
+        public static func allocateForAtlasFont(atlasPosition atlaspos: CGPoint, atlasSize atlassize: CGSize, fontSize fntsize: CGSize, drawPosition drawpos: CGPoint) -> Array<Vertex2f> {
+                let x0 = Float(drawpos.x)
+                let y0 = Float(drawpos.y)
+                let x1 = Float(drawpos.x + fntsize.width)
+                let y1 = Float(drawpos.y + fntsize.height)
+
+                let u0 = Float((atlaspos.x                 ) / atlassize.width    )
+                let u1 = Float((atlaspos.x + fntsize.width ) / atlassize.width    )
+                let v0 = Float((atlaspos.y                 ) / atlassize.height   )
+                let v1 = Float((atlaspos.y + fntsize.height) / atlassize.height   )
+
+                let quadVertices: Array<Vertex2f> = [
+                    Vertex2f(position: SIMD2<Float>(x1, y1), textureCoordinate: SIMD2<Float>(u1, v1)),
+                    Vertex2f(position: SIMD2<Float>(x0, y1), textureCoordinate: SIMD2<Float>(u0, v1)),
+                    Vertex2f(position: SIMD2<Float>(x0, y0), textureCoordinate: SIMD2<Float>(u0, v0)),
+                    Vertex2f(position: SIMD2<Float>(x1, y1), textureCoordinate: SIMD2<Float>(u1, v1)),
+                    Vertex2f(position: SIMD2<Float>(x0, y0), textureCoordinate: SIMD2<Float>(u0, v0)),
+                    Vertex2f(position: SIMD2<Float>(x1, y0), textureCoordinate: SIMD2<Float>(u1, v0))
+                ]
+
+                return quadVertices
+        }
 }
 

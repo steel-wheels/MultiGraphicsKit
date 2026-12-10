@@ -9,6 +9,7 @@
 
 import MultiDataKit
 import Metal
+import AppKit
 import Foundation
 import simd
 
@@ -27,17 +28,31 @@ public extension MIAsciiText
 
         func allocateVertices(fontAtlas atlas: FontAtlas) -> Array<Vertex2f> {
                 var result: Array<Vertex2f> = []
-                let width  = Float(atlas.cellSize.width)
-                let height = Float(atlas.cellSize.height)
-                var ypos: Float = 0.0
-                for _ in 0..<self.width {
-                        var xpos: Float = 0.0
-                        for _ in 0..<self.height {
-                                let vertices = QuadVertices2f.allocateFor2DImage(size: atlas.cellSize)
+                let tablewidth  = self.width
+                let tableheight = self.height
+                let cellwidth   = atlas.cellSize.width
+                let cellheight  = atlas.cellSize.height
+
+                var ypos: CGFloat = cellheight
+                for y in 0..<tableheight {
+                        var xpos: CGFloat = 0.0
+                        for x in 0..<tablewidth {
+                                /* allocate vertices */
+                                let code     = self.get(row: y, column: x)
+                                let tblpos: CGPoint
+                                if let glyph    = atlas.glyphs[code.character] {
+                                        tblpos = glyph.frame.origin
+                                } else {
+                                        tblpos = CGPoint(x: 0.0, y: 0.0)
+                                }
+                                let drawpos  = CGPoint(x: xpos, y: ypos)
+                                let vertices = QuadVertices2f.allocateForAtlasFont(atlasPosition: tblpos, atlasSize: atlas.nsImage.size, fontSize: atlas.cellSize, drawPosition: drawpos)
                                 result.append(contentsOf: vertices)
-                                xpos += width
+
+                                /* update position */
+                                xpos += cellwidth
                         }
-                        ypos += height
+                        ypos += cellheight
                 }
                 return result
         }
