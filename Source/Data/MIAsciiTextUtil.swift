@@ -41,13 +41,13 @@ public extension MIAsciiText
                                 let code     = self.get(row: y, column: x)
                                 let tblpos: CGPoint
                                 if let glyph = atlas.glyphs[code.asciiCode] {
-                                        tblpos = glyph.frame.origin
+                                        tblpos = glyph.drawPoint
                                 } else {
                                         NSLog("[Error] No gplyph")
                                         tblpos = CGPoint(x: 0.0, y: 0.0)
                                 }
                                 let drawpos  = CGPoint(x: xpos, y: ypos)
-                                let vertices = QuadVertices2f.allocateForAtlasFont(atlasPosition: tblpos, atlasSize: atlas.nsImage.size, fontSize: atlas.cellSize, drawPosition: drawpos)
+                                let vertices = QuadVertices2f.allocateForAtlasFont(atlasPosition: tblpos, atlasSize: atlas.tableSize, fontSize: atlas.cellSize, drawPosition: drawpos)
                                 result.append(contentsOf: vertices)
 
                                 /* update position */

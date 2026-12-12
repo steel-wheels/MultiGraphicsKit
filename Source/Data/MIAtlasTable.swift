@@ -14,16 +14,16 @@ import Foundation
 
 public class MIAtlasTable
 {
-        public static let tableRowNum: UInt8            = 16
-        public static let tableColumnNum                = (MIAsciiCharacter.MaxAsciiCode + 1) / tableRowNum
+        public static let tableColumnNum        = 16
+        public static let tableRowNum           = Int(MIAsciiCharacter.MaxAsciiCode + 1) / tableColumnNum
 
         public struct GlyphInfo {
-                public let character:  Character
-                public let frame:      CGRect
+                public let character:   Character
+                public let drawPoint:   CGPoint
 
-                public init(character: Character, frame: CGRect) {
+                public init(character: Character, drawPoint dpoint: CGPoint) {
                         self.character = character
-                        self.frame     = frame
+                        self.drawPoint = dpoint
                 }
         }
 
@@ -31,13 +31,15 @@ public class MIAtlasTable
                 public let      nsImage:        MIImage
                 public let      cgImage:        CGImage
                 public let      glyphs:         [UInt8: GlyphInfo]
+                public let      tableSize:      CGSize
                 public let      cellSize:       CGSize
 
-                public init(nsImage: MIImage, cgImage: CGImage, glyphs: [UInt8 : GlyphInfo], cellSize: CGSize) {
-                        self.nsImage  = nsImage
-                        self.cgImage  = cgImage
-                        self.glyphs   = glyphs
-                        self.cellSize = cellSize
+                public init(nsImage: MIImage, cgImage: CGImage, glyphs: [UInt8 : GlyphInfo], tableSize: CGSize, cellSize: CGSize) {
+                        self.nsImage    = nsImage
+                        self.cgImage    = cgImage
+                        self.glyphs     = glyphs
+                        self.tableSize  = tableSize
+                        self.cellSize   = cellSize
                 }
         }
 
@@ -49,6 +51,7 @@ public class MIAtlasTable
                 let cellsize    = MIAtlasTable.atlasCellSize(for: font)
                 let tablewidth  = cellsize.width  * CGFloat(MIAtlasTable.tableColumnNum)
                 let tableheight = cellsize.height * CGFloat(MIAtlasTable.tableRowNum)
+                let tablesize   = CGSize(width: tablewidth, height: tableheight)
 
                 guard let bitmapRep = NSBitmapImageRep(
                     bitmapDataPlanes: nil,
@@ -66,7 +69,7 @@ public class MIAtlasTable
                         throw MIGraphicsError.nullObject
                 }
 
-                bitmapRep.size = CGSize(width: tablewidth, height: tableheight)
+                bitmapRep.size = tablesize
 
                 guard let context = NSGraphicsContext(bitmapImageRep: bitmapRep) else {
                         NSLog("[Error] Failed to create graphics context")
@@ -78,19 +81,12 @@ public class MIAtlasTable
                 NSGraphicsContext.saveGraphicsState()
                 NSGraphicsContext.current = context
 
-                let tablerect = CGRect(
-                        origin: .zero,
-                        size: CGSize(
-                                width: tablewidth,
-                                height: tableheight
-                        )
-                )
-
+                let tablerect = CGRect(origin: .zero, size: tablesize)
                 clearRect(table: tablerect)
 
-                for code in 0..<MIAsciiCharacter.MaxAsciiCode {
-                        let colidx = code % MIAtlasTable.tableColumnNum
-                        let rowidx = code / MIAtlasTable.tableColumnNum
+                for code in MIAsciiCharacter.MinAsciiCode ... MIAsciiCharacter.MaxAsciiCode {
+                        let colidx = Int(code) % MIAtlasTable.tableColumnNum
+                        let rowidx = Int(code) / MIAtlasTable.tableColumnNum
 
                         let xpos = CGFloat(colidx) * cellsize.width
                         let ypos = CGFloat(rowidx) * cellsize.height
@@ -110,13 +106,7 @@ public class MIAtlasTable
 
                 NSGraphicsContext.restoreGraphicsState()
 
-                let image = NSImage(
-                    size: CGSize(
-                        width: tablewidth,
-                        height: tableheight
-                    )
-                )
-
+                let image = NSImage(size: tablesize)
                 image.addRepresentation(bitmapRep)
 
                 guard let cgImage = bitmapRep.cgImage else {
@@ -124,12 +114,7 @@ public class MIAtlasTable
                         throw MIGraphicsError.nullObject
                 }
 
-                return FontAtlas(
-                    nsImage:    image,
-                    cgImage:    cgImage,
-                    glyphs:     glyphmap,
-                    cellSize:   cellsize
-                )
+                return FontAtlas(nsImage: image, cgImage: cgImage, glyphs: glyphmap, tableSize: tablesize, cellSize: cellsize)
         }
 
         // locked by image
@@ -155,14 +140,8 @@ public class MIAtlasTable
                     withAttributes: attrs
                 )
 
-                let frame = CGRect(
-                    x:          xpos,
-                    y:          ypos,
-                    width:      cellsize.width,
-                    height:     cellsize.height
-                )
-
-                return GlyphInfo(character: char, frame: frame)
+                let drawpoint = CGPoint(x: xpos, y: ypos)
+                return GlyphInfo(character: char, drawPoint: drawpoint)
         }
 
         /* A Swift implementation for macOS to find the maximum glyph size
