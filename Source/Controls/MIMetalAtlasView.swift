@@ -21,7 +21,7 @@ open class MIMetalAtlasView: MIMetalView
         typealias FontAtlas = MIAtlasTable.FontAtlas
 
         private var mPipelineState:     MTLRenderPipelineState?         = nil
-        private var mFont               = NSFont.monospacedSystemFont(ofSize: 14.0, weight: .regular)
+        private var mFont               = NSFont.monospacedSystemFont(ofSize: 48.0, weight: .regular)
         private var mFontAtlas          : FontAtlas?    = nil
         private var mAsciiText          = MIAsciiText(width: 1, height: 1)
         private var mAtlasTable         = MIAtlasTable()
@@ -53,8 +53,8 @@ open class MIMetalAtlasView: MIMetalView
                         return
                 }
                 let cellSize = atlas.cellSize
-                let width  = Int(ptsize.width  / cellSize.width)
-                let height = Int(ptsize.height / cellSize.height)
+                let width  = Int(pxsize.width  / cellSize.width)
+                let height = Int(pxsize.height / cellSize.height)
                 NSLog("metal: width=\(width), height=\(height)")
                 mAsciiText.resize(width: width, height: height)
 

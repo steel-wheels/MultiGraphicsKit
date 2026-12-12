@@ -33,16 +33,17 @@ public extension MIAsciiText
                 let cellwidth   = atlas.cellSize.width
                 let cellheight  = atlas.cellSize.height
 
-                var ypos: CGFloat = cellheight
+                var ypos: CGFloat = 0.0
                 for y in 0..<tableheight {
                         var xpos: CGFloat = 0.0
                         for x in 0..<tablewidth {
                                 /* allocate vertices */
                                 let code     = self.get(row: y, column: x)
                                 let tblpos: CGPoint
-                                if let glyph    = atlas.glyphs[code.character] {
+                                if let glyph = atlas.glyphs[code.asciiCode] {
                                         tblpos = glyph.frame.origin
                                 } else {
+                                        NSLog("[Error] No gplyph")
                                         tblpos = CGPoint(x: 0.0, y: 0.0)
                                 }
                                 let drawpos  = CGPoint(x: xpos, y: ypos)

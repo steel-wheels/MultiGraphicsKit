@@ -14,31 +14,26 @@ import Foundation
 
 public class MIAtlasTable
 {
-        public static let MaxAsciiCode                  = 128
-        public static let tableRowNum                   = 16
-        public static let tableColumnNum                = MaxAsciiCode / tableRowNum
+        public static let tableRowNum: UInt8            = 16
+        public static let tableColumnNum                = (MIAsciiCharacter.MaxAsciiCode + 1) / tableRowNum
 
         public struct GlyphInfo {
                 public let character:  Character
                 public let frame:      CGRect
-                public let uvMin:      CGPoint
-                public let uvMax:      CGPoint
 
-                public init(character: Character, frame: CGRect, uvMin: CGPoint, uvMax: CGPoint) {
+                public init(character: Character, frame: CGRect) {
                         self.character = character
-                        self.frame = frame
-                        self.uvMin = uvMin
-                        self.uvMax = uvMax
+                        self.frame     = frame
                 }
         }
 
         public struct FontAtlas {
                 public let      nsImage:        MIImage
                 public let      cgImage:        CGImage
-                public let      glyphs:         [Character: GlyphInfo]
+                public let      glyphs:         [UInt8: GlyphInfo]
                 public let      cellSize:       CGSize
 
-                public init(nsImage: MIImage, cgImage: CGImage, glyphs: [Character : GlyphInfo], cellSize: CGSize) {
+                public init(nsImage: MIImage, cgImage: CGImage, glyphs: [UInt8 : GlyphInfo], cellSize: CGSize) {
                         self.nsImage  = nsImage
                         self.cgImage  = cgImage
                         self.glyphs   = glyphs
@@ -78,7 +73,7 @@ public class MIAtlasTable
                         throw MIGraphicsError.nullObject
                 }
 
-                var glyphmap: [Character: GlyphInfo] = [:]
+                var glyphmap: [UInt8: GlyphInfo] = [:]
 
                 NSGraphicsContext.saveGraphicsState()
                 NSGraphicsContext.current = context
@@ -93,17 +88,14 @@ public class MIAtlasTable
 
                 clearRect(table: tablerect)
 
-                for code in 0..<MIAtlasTable.MaxAsciiCode {
+                for code in 0..<MIAsciiCharacter.MaxAsciiCode {
                         let colidx = code % MIAtlasTable.tableColumnNum
                         let rowidx = code / MIAtlasTable.tableColumnNum
 
                         let xpos = CGFloat(colidx) * cellsize.width
                         let ypos = CGFloat(rowidx) * cellsize.height
 
-                        guard let scalar = UnicodeScalar(code) else {
-                                continue
-                        }
-
+                        let scalar    = UnicodeScalar(code)
                         let character = Character(scalar)
 
                         let glyphinfo = drawFont(
@@ -113,7 +105,7 @@ public class MIAtlasTable
                                 font: font,
                                 character: character
                         )
-                        glyphmap[character] = glyphinfo
+                        glyphmap[code] = glyphinfo
                 }
 
                 NSGraphicsContext.restoreGraphicsState()
@@ -170,21 +162,7 @@ public class MIAtlasTable
                     height:     cellsize.height
                 )
 
-                let tablewidth  = cellsize.width  * CGFloat(MIAtlasTable.tableColumnNum)
-                let tableheight = cellsize.height * CGFloat(MIAtlasTable.tableRowNum)
-
-                return GlyphInfo(
-                    character: char,
-                    frame: frame,
-                    uvMin: CGPoint(
-                        x: frame.minX / CGFloat(tablewidth),
-                        y: frame.minY / CGFloat(tableheight)
-                    ),
-                    uvMax: CGPoint(
-                        x: frame.maxX / CGFloat(tablewidth),
-                        y: frame.maxY / CGFloat(tableheight)
-                    )
-                )
+                return GlyphInfo(character: char, frame: frame)
         }
 
         /* A Swift implementation for macOS to find the maximum glyph size
@@ -194,11 +172,8 @@ public class MIAtlasTable
                 var maxbounds: CGRect = CGRect.zero
                 let ctfont = font as CTFont
 
-                for code in 0..<256 {
-                        guard let scalar = UnicodeScalar(code) else {
-                                continue
-                        }
-
+                for code in MIAsciiCharacter.MinAsciiCode ... MIAsciiCharacter.MaxAsciiCode {
+                        let scalar = UnicodeScalar(code)
                         let char = UniChar(scalar.value)
                         var glyph: CGGlyph = 0
 
