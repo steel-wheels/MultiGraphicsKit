@@ -97,6 +97,7 @@ public class MIAtlasTable
                         let glyphinfo = drawFont(
                                 xPosition: xpos,
                                 yPosition: ypos,
+                                tableSize: tablesize,
                                 cellSize: cellsize,
                                 font: font,
                                 character: character
@@ -118,7 +119,7 @@ public class MIAtlasTable
         }
 
         // locked by image
-        private func drawFont(xPosition xpos: CGFloat, yPosition ypos: CGFloat, cellSize cellsize: CGSize, font: MIFont, character char: Character) -> GlyphInfo {
+        private func drawFont(xPosition xpos: CGFloat, yPosition ypos: CGFloat, tableSize tblsize: CGSize, cellSize cellsize: CGSize, font: MIFont, character char: Character) -> GlyphInfo {
                 let attrs: [NSAttributedString.Key: Any] = [
                     .font: font,
                     .foregroundColor: MIColor.white
@@ -140,7 +141,8 @@ public class MIAtlasTable
                     withAttributes: attrs
                 )
 
-                let drawpoint = CGPoint(x: xpos, y: ypos)
+                // exchange the Y location
+                let drawpoint = CGPoint(x: xpos, y: tblsize.height - (ypos + cellsize.height))
                 return GlyphInfo(character: char, drawPoint: drawpoint)
         }
 

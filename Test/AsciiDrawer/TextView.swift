@@ -20,7 +20,7 @@ public class TextView: MIMetalAtlasView
 
                 for x in 0..<asciiText.width {
                         for y in 0..<asciiText.height {
-                                let c = MIAsciiCharacter(character: "!")
+                                let c = MIAsciiCharacter(character: "A")
                                 super.asciiText.put(row: y, column: x, character: c)
                         }
                 }
