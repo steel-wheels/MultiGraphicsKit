@@ -17,15 +17,6 @@ public extension MIAsciiText
 {
         typealias FontAtlas = MIAtlasTable.FontAtlas
 
-        static func makeUniforms(viewPortSize size: CGSize) -> Uniforms {
-                let viewportSize: vector_uint2 = vector_uint2(UInt32(size.width), UInt32(size.height))
-                return Uniforms(viewportSize: viewportSize)
-        }
-
-        func allocateUniforms(viewPortSize vsize: CGSize) -> Uniforms {
-                return MIAsciiText.makeUniforms(viewPortSize: vsize)
-        }
-
         func allocateVertices(fontAtlas atlas: FontAtlas) -> Array<Vertex2f> {
                 var result: Array<Vertex2f> = []
                 let tablewidth  = self.width

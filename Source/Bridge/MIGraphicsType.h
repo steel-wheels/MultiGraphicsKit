@@ -43,6 +43,6 @@ typedef struct
 
 typedef struct {
     vector_uint2 viewportSize;
-} Uniforms;
+} ViewPoint2D ;
 
 #endif /* MIGraphicsType_h */

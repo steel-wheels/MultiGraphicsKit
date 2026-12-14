@@ -14,14 +14,14 @@
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
                 <customView translatesAutoresizingMaskIntoConstraints="NO" id="dQE-nd-2tk" customClass="MTKView">
-                    <rect key="frame" x="20" y="20" width="440" height="232"/>
+                    <rect key="frame" x="0.0" y="0.0" width="480" height="272"/>
                 </customView>
             </subviews>
             <constraints>
-                <constraint firstItem="dQE-nd-2tk" firstAttribute="leading" secondItem="c22-O7-iKe" secondAttribute="leading" constant="20" symbolic="YES" id="NZa-CJ-day"/>
-                <constraint firstAttribute="trailing" secondItem="dQE-nd-2tk" secondAttribute="trailing" constant="20" symbolic="YES" id="WgQ-O5-bIF"/>
-                <constraint firstItem="dQE-nd-2tk" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" constant="20" symbolic="YES" id="fra-l0-1gc"/>
-                <constraint firstAttribute="bottom" secondItem="dQE-nd-2tk" secondAttribute="bottom" constant="20" symbolic="YES" id="ggf-o2-mwe"/>
+                <constraint firstAttribute="trailing" secondItem="dQE-nd-2tk" secondAttribute="trailing" id="GHL-Q5-nZ1"/>
+                <constraint firstItem="dQE-nd-2tk" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" id="JZ6-BH-9O5"/>
+                <constraint firstItem="dQE-nd-2tk" firstAttribute="leading" secondItem="c22-O7-iKe" secondAttribute="leading" id="olK-CD-er3"/>
+                <constraint firstAttribute="bottom" secondItem="dQE-nd-2tk" secondAttribute="bottom" id="tHl-A7-nXV"/>
             </constraints>
             <connections>
                 <outlet property="mMetalView" destination="dQE-nd-2tk" id="mbP-vz-qvF"/>

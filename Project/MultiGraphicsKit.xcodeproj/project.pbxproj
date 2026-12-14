@@ -11,6 +11,8 @@
 		0507438E30768501006DF33C /* MILibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0507438C30768501006DF33C /* MILibrary.swift */; };
 		050F5A8C30956F76002E4DBF /* MIVertexData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050F5A8B30956F76002E4DBF /* MIVertexData.swift */; };
 		050F5A8D30956F76002E4DBF /* MIVertexData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050F5A8B30956F76002E4DBF /* MIVertexData.swift */; };
+		0515505C30D03942008C6739 /* MIViewPointData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0515505B30D03942008C6739 /* MIViewPointData.swift */; };
+		0515505D30D03942008C6739 /* MIViewPointData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0515505B30D03942008C6739 /* MIViewPointData.swift */; };
 		053CCEF5309F3A7300ED4373 /* MultiGraphicsKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 05CEE3BF305633AD00E42808 /* MultiGraphicsKit.xcframework */; };
 		053CCEF6309F3A7300ED4373 /* MultiGraphicsKit.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 05CEE3BF305633AD00E42808 /* MultiGraphicsKit.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		053CCEF7309F3A7300ED4373 /* MultiDataKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 05CEE3B0305631E600E42808 /* MultiDataKit.xcframework */; };
@@ -134,6 +136,7 @@
 		0507438C30768501006DF33C /* MILibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MILibrary.swift; sourceTree = "<group>"; };
 		050F5A8B30956F76002E4DBF /* MIVertexData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIVertexData.swift; sourceTree = "<group>"; };
 		051332953055848B00C902D2 /* MultiGraphicsKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MultiGraphicsKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		0515505B30D03942008C6739 /* MIViewPointData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIViewPointData.swift; sourceTree = "<group>"; };
 		053CCEDC309F272400ED4373 /* VectorComputation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VectorComputation.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		053CCF00309F6BA000ED4373 /* ImageDrawer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImageDrawer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		056D6447305D86A400FF3C12 /* vectorFunctions.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = vectorFunctions.metal; sourceTree = "<group>"; };
@@ -402,6 +405,7 @@
 			children = (
 				05E0433B3061365400184745 /* MIVectorData.swift */,
 				050F5A8B30956F76002E4DBF /* MIVertexData.swift */,
+				0515505B30D03942008C6739 /* MIViewPointData.swift */,
 				059FC11C30AC80CA009B90E3 /* MIAtlasTable.swift */,
 				059FC16030B1ED5C009B90E3 /* MIAsciiTextUtil.swift */,
 			);
@@ -728,6 +732,7 @@
 				059FC11E30AC80CA009B90E3 /* MIAtlasTable.swift in Sources */,
 				05AD1DD730850258007ACAEC /* imageFunctions.metal in Sources */,
 				05AD1DAA30836CDC007ACAEC /* MITexture.swift in Sources */,
+				0515505C30D03942008C6739 /* MIViewPointData.swift in Sources */,
 				0507438D30768501006DF33C /* MILibrary.swift in Sources */,
 				059FC16230B1ED5C009B90E3 /* MIAsciiTextUtil.swift in Sources */,
 				059FC15930B1AADD009B90E3 /* atlasFunctions.metal in Sources */,
@@ -771,6 +776,7 @@
 				05AD1D8A308338E6007ACAEC /* MITextureDescriptor.swift in Sources */,
 				05AD1DD830850258007ACAEC /* imageFunctions.metal in Sources */,
 				05AD1DAB30836CDC007ACAEC /* MITexture.swift in Sources */,
+				0515505D30D03942008C6739 /* MIViewPointData.swift in Sources */,
 				059FC16130B1ED5C009B90E3 /* MIAsciiTextUtil.swift in Sources */,
 				059FC15830B1AADD009B90E3 /* atlasFunctions.metal in Sources */,
 			);

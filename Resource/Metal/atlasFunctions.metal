@@ -17,15 +17,15 @@ struct RasterizerData
 };
 
 vertex RasterizerData atlasVertexShader(
-    uint                vertexID [[vertex_id]],
-    constant Vertex2f*  vertices [[buffer(0)]],
-    constant Uniforms&  uniforms [[buffer(1)]]
+    uint                        vertexID [[vertex_id]],
+    constant Vertex2f*          vertices [[buffer(0)]],
+    constant ViewPoint2D &      viewpoint [[buffer(1)]]
 )
 {
     RasterizerData out;
 
     float2 pixelPos = vertices[vertexID].position;
-    float2 viewport = float2(uniforms.viewportSize);
+    float2 viewport = float2(viewpoint.viewportSize);
     float2 ndc;
     ndc.x = (pixelPos.x / viewport.x) * 2.0 - 1.0;
     ndc.y = 1.0 - (pixelPos.y / viewport.y) * 2.0;

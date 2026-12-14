@@ -73,10 +73,10 @@ open class MIMetalAtlasView: MIMetalView
                         return
                 }
                 do {
-                        let uniforms = mAsciiText.allocateUniforms(viewPortSize: self.drawablePixelSize)
+                        let viewpoint = ViewPoint2D.makeViewPoint2D(viewPortSize: self.drawablePixelSize)
                         let vertices = mAsciiText.allocateVertices(fontAtlas: atlas)
                         if vertices.count > 0 {
-                                let uniformBuf = try allocateUniformsBuffer(uniforms: [uniforms])
+                                let uniformBuf = try allocateViewPoint2DBuffer(viewPoints: [viewpoint])
                                 let vertexBuf  = try allocateVertexBuffer(vertices: vertices)
                                 let dev    = super.device
                                 let cmdq   = try dev.makingCommandQueue()
@@ -96,9 +96,9 @@ open class MIMetalAtlasView: MIMetalView
                 return try Vertex2f.makeBuffer(device: dev, vertexes: quadVertices)
         }
 
-        private func allocateUniformsBuffer(uniforms: Array<Uniforms>) throws -> MTLBuffer {
-                let len = MemoryLayout<Uniforms>.stride * uniforms.count
-                if let buf = self.device.makeBuffer(bytes: uniforms, length: len, options: .storageModeShared) {
+        private func allocateViewPoint2DBuffer(viewPoints: Array<ViewPoint2D>) throws -> MTLBuffer {
+                let len = MemoryLayout<ViewPoint2D>.stride * viewPoints.count
+                if let buf = self.device.makeBuffer(bytes: viewPoints, length: len, options: .storageModeShared) {
                         return buf
                 } else {
                         throw MIGraphicsError.objectAllocationFailure("MTLBuffer")
