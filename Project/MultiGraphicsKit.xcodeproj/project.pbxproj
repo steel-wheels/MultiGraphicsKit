@@ -29,8 +29,6 @@
 		059FC15930B1AADD009B90E3 /* atlasFunctions.metal in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15730B1AADD009B90E3 /* atlasFunctions.metal */; };
 		059FC15B30B1E712009B90E3 /* MIMetalAtlasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15A30B1E712009B90E3 /* MIMetalAtlasView.swift */; };
 		059FC15C30B1E712009B90E3 /* MIMetalAtlasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC15A30B1E712009B90E3 /* MIMetalAtlasView.swift */; };
-		059FC16130B1ED5C009B90E3 /* MIAsciiTextUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC16030B1ED5C009B90E3 /* MIAsciiTextUtil.swift */; };
-		059FC16230B1ED5C009B90E3 /* MIAsciiTextUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059FC16030B1ED5C009B90E3 /* MIAsciiTextUtil.swift */; };
 		05AD1D8430826E8E007ACAEC /* MICommandQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05AD1D8330826E8E007ACAEC /* MICommandQueue.swift */; };
 		05AD1D8530826E8E007ACAEC /* MICommandQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05AD1D8330826E8E007ACAEC /* MICommandQueue.swift */; };
 		05AD1D8730827103007ACAEC /* MICommandBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05AD1D8630827103007ACAEC /* MICommandBuffer.swift */; };
@@ -146,7 +144,6 @@
 		059FC14030B171D8009B90E3 /* FontAtlas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FontAtlas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		059FC15730B1AADD009B90E3 /* atlasFunctions.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = atlasFunctions.metal; sourceTree = "<group>"; };
 		059FC15A30B1E712009B90E3 /* MIMetalAtlasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIMetalAtlasView.swift; sourceTree = "<group>"; };
-		059FC16030B1ED5C009B90E3 /* MIAsciiTextUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIAsciiTextUtil.swift; sourceTree = "<group>"; };
 		05AD1D8330826E8E007ACAEC /* MICommandQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MICommandQueue.swift; sourceTree = "<group>"; };
 		05AD1D8630827103007ACAEC /* MICommandBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MICommandBuffer.swift; sourceTree = "<group>"; };
 		05AD1D89308338E6007ACAEC /* MITextureDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MITextureDescriptor.swift; sourceTree = "<group>"; };
@@ -407,7 +404,6 @@
 				050F5A8B30956F76002E4DBF /* MIVertexData.swift */,
 				0515505B30D03942008C6739 /* MIViewPointData.swift */,
 				059FC11C30AC80CA009B90E3 /* MIAtlasTable.swift */,
-				059FC16030B1ED5C009B90E3 /* MIAsciiTextUtil.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -734,7 +730,6 @@
 				05AD1DAA30836CDC007ACAEC /* MITexture.swift in Sources */,
 				0515505C30D03942008C6739 /* MIViewPointData.swift in Sources */,
 				0507438D30768501006DF33C /* MILibrary.swift in Sources */,
-				059FC16230B1ED5C009B90E3 /* MIAsciiTextUtil.swift in Sources */,
 				059FC15930B1AADD009B90E3 /* atlasFunctions.metal in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -777,7 +772,6 @@
 				05AD1DD830850258007ACAEC /* imageFunctions.metal in Sources */,
 				05AD1DAB30836CDC007ACAEC /* MITexture.swift in Sources */,
 				0515505D30D03942008C6739 /* MIViewPointData.swift in Sources */,
-				059FC16130B1ED5C009B90E3 /* MIAsciiTextUtil.swift in Sources */,
 				059FC15830B1AADD009B90E3 /* atlasFunctions.metal in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

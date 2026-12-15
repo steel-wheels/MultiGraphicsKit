@@ -74,20 +74,24 @@ open class MIMetalView: MIInterfaceView, MTKViewDelegate
         open func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
                 NSLog("\(#file) drawablePointSize(\(size.width), \(size.height))")
                 mDrawablePointSize = size
-
-                #if os(OSX)
-                if let win = view.window {
-                        let ptrect  = CGRect(origin: CGPoint.zero, size: mDrawablePointSize)
-                        let pixrect = win.convertToBacking(ptrect)
-                        if pixrect.width != mDrawablePixelSize.width || pixrect.height != mDrawablePixelSize.height {
-                                mDrawablePixelSize = pixrect.size
-                                contentSizeUpdated(pointSize: mDrawablePointSize, pixelSize: mDrawablePixelSize)
-                        }
+                let pixsize = convertPointSizeToPixelSize(mDrawablePointSize)
+                if pixsize.width != mDrawablePixelSize.width || pixsize.height != mDrawablePixelSize.height {
+                        mDrawablePixelSize = pixsize
+                        contentSizeUpdated(pointSize: mDrawablePointSize, pixelSize: mDrawablePixelSize)
                 }
-                #else
-                NSLog("[Error] No drawablePixelSize")
-                mDrawablePixelSize = mDrawablePointSize
+        }
+
+        public func convertPointSizeToPixelSize(_ size: CGSize) -> CGSize {
+                #if os(OSX)
+                let coreview = metalCoreView()
+                if let win = coreview.window {
+                        let ptrect  = CGRect(origin: CGPoint.zero, size: size)
+                        let pixrect = win.convertToBacking(ptrect)
+                        return pixrect.size
+                }
                 #endif
+                NSLog("[Error] Failed to get pixel size")
+                return size
         }
 
         open func contentSizeUpdated(pointSize ptsize: CGSize, pixelSize pxsize: CGSize) {

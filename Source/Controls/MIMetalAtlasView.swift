@@ -74,7 +74,7 @@ open class MIMetalAtlasView: MIMetalView
                 }
                 do {
                         let viewpoint = ViewPoint2D.makeViewPoint2D(viewPortSize: self.drawablePixelSize)
-                        let vertices = mAsciiText.allocateVertices(fontAtlas: atlas)
+                        let vertices = allocateVertices(fontAtlas: atlas)
                         if vertices.count > 0 {
                                 let uniformBuf = try allocateViewPoint2DBuffer(viewPoints: [viewpoint])
                                 let vertexBuf  = try allocateVertexBuffer(vertices: vertices)
@@ -105,6 +105,38 @@ open class MIMetalAtlasView: MIMetalView
                 }
         }
 
+        private func allocateVertices(fontAtlas atlas: FontAtlas) -> Array<Vertex2f> {
+                var result: Array<Vertex2f> = []
+                let tablewidth  = mAsciiText.width
+                let tableheight = mAsciiText.height
+                let cellwidth   = atlas.cellSize.width
+                let cellheight  = atlas.cellSize.height
+
+                var ypos: CGFloat = 0.0
+                for y in 0..<tableheight {
+                        var xpos: CGFloat = 0.0
+                        for x in 0..<tablewidth {
+                                /* allocate vertices */
+                                let code     = mAsciiText.get(row: y, column: x)
+                                let tblpos: CGPoint
+                                if let glyph = atlas.glyphs[code.asciiCode] {
+                                        tblpos = glyph.drawPoint
+                                } else {
+                                        NSLog("[Error] No gplyph")
+                                        tblpos = CGPoint(x: 0.0, y: 0.0)
+                                }
+                                let drawpos  = CGPoint(x: xpos, y: ypos)
+                                let vertices = QuadVertices2f.allocateForAtlasFont(atlasPosition: tblpos, atlasSize: atlas.tableSize, fontSize: atlas.cellSize, drawPosition: drawpos)
+                                result.append(contentsOf: vertices)
+
+                                /* update position */
+                                xpos += cellwidth
+                        }
+                        ypos += cellheight
+                }
+                return result
+        }
+        
         private func allocateVertexBuffer(vertices: Array<Vertex2f>) throws -> MTLBuffer {
                 let len = MemoryLayout<Vertex2f>.stride * vertices.count
                 if let buf = self.device.makeBuffer(bytes: vertices, length: len, options: .storageModeShared) {
