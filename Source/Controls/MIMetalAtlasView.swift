@@ -29,8 +29,15 @@ open class MIMetalAtlasView: MIMetalView
         private var mAtlasBuffer        : MTLBuffer?                    = nil
         private var mCommandEncoder     : MIAtlasCommandEncoder?        = nil
         private var mCurrentEncoder     : MTLRenderCommandEncoder?      = nil
+        private var mPointSizeMargin    : CGSize                        = CGSize(width: 10.0, height: 10.0)
+        private var mPixelSizeMargin    : CGSize                        = CGSize(width: 10.0, height: 10.0)
 
         public var asciiText: MIAsciiText { get { return mAsciiText }}
+
+        public var margin: CGSize {
+                get      { return mPointSizeMargin   }
+                set(val) { mPointSizeMargin = val    }
+        }
 
         open override func setup(frame frm: CGRect) {
                 super.setup(frame: frm)
@@ -52,9 +59,12 @@ open class MIMetalAtlasView: MIMetalView
                         NSLog("[Error] No font atlas")
                         return
                 }
+
+                mPixelSizeMargin = super.convertPointSizeToPixelSize(mPointSizeMargin)
+
                 let cellSize = atlas.cellSize
-                let width  = Int(pxsize.width  / cellSize.width)
-                let height = Int(pxsize.height / cellSize.height)
+                let width  = Int((pxsize.width  - mPixelSizeMargin.width  * 2.0) / cellSize.width)
+                let height = Int((pxsize.height - mPixelSizeMargin.height * 2.0) / cellSize.height)
                 NSLog("metal: width=\(width), height=\(height)")
                 mAsciiText.resize(width: width, height: height)
 
@@ -112,9 +122,9 @@ open class MIMetalAtlasView: MIMetalView
                 let cellwidth   = atlas.cellSize.width
                 let cellheight  = atlas.cellSize.height
 
-                var ypos: CGFloat = 0.0
+                var ypos: CGFloat = mPixelSizeMargin.height
                 for y in 0..<tableheight {
-                        var xpos: CGFloat = 0.0
+                        var xpos: CGFloat = mPixelSizeMargin.width
                         for x in 0..<tablewidth {
                                 /* allocate vertices */
                                 let code     = mAsciiText.get(row: y, column: x)
