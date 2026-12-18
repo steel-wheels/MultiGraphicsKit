@@ -18,7 +18,7 @@ struct RasterizerData
 
 vertex RasterizerData atlasVertexShader(
     uint                        vertexID [[vertex_id]],
-    constant Vertex2f*          vertices [[buffer(0)]],
+    constant MGVertex2f *       vertices [[buffer(0)]],
     constant ViewPoint2D &      viewpoint [[buffer(1)]]
 )
 {

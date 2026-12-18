@@ -51,7 +51,7 @@ public class MIImageBuffer
         private static func allocateBuffer(device dev: MTLDevice, size: CGSize) throws -> MTLBuffer {
                 // Set up a simple MTLBuffer with vertices which include texture coordinates
                 let quadVertices = QuadVertices2f.allocateFor2DImage(size: size)
-                return try Vertex2f.makeBuffer(device: dev, vertexes: quadVertices)
+                return try MGVertex2f.makeBuffer(device: dev, vertexes: quadVertices)
         }
 }
 

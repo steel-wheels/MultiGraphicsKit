@@ -103,7 +103,7 @@ open class MIMetalAtlasView: MIMetalView
         private func allocateAtlasBuffer(device dev: MTLDevice, size: CGSize) throws -> MTLBuffer {
                 // Set up a simple MTLBuffer with vertices which include texture coordinates
                 let quadVertices = QuadVertices2f.allocateFor2DImage(size: size)
-                return try Vertex2f.makeBuffer(device: dev, vertexes: quadVertices)
+                return try MGVertex2f.makeBuffer(device: dev, vertexes: quadVertices)
         }
 
         private func allocateViewPoint2DBuffer(viewPoints: Array<ViewPoint2D>) throws -> MTLBuffer {
@@ -115,8 +115,8 @@ open class MIMetalAtlasView: MIMetalView
                 }
         }
 
-        private func allocateVertices(fontAtlas atlas: FontAtlas) -> Array<Vertex2f> {
-                var result: Array<Vertex2f> = []
+        private func allocateVertices(fontAtlas atlas: FontAtlas) -> Array<MGVertex2f> {
+                var result: Array<MGVertex2f> = []
                 let tablewidth  = mAsciiText.width
                 let tableheight = mAsciiText.height
                 let cellwidth   = atlas.cellSize.width
@@ -147,8 +147,8 @@ open class MIMetalAtlasView: MIMetalView
                 return result
         }
         
-        private func allocateVertexBuffer(vertices: Array<Vertex2f>) throws -> MTLBuffer {
-                let len = MemoryLayout<Vertex2f>.stride * vertices.count
+        private func allocateVertexBuffer(vertices: Array<MGVertex2f>) throws -> MTLBuffer {
+                let len = MemoryLayout<MGVertex2f>.stride * vertices.count
                 if let buf = self.device.makeBuffer(bytes: vertices, length: len, options: .storageModeShared) {
                         return buf
                 } else {

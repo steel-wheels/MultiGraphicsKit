@@ -51,8 +51,8 @@ public class MIImageCommandEncoder: MIRenderCommandEncoder
                 case AAPLVertexInputIndexViewportSize = 1
         }
 
-        public enum AAPLTextureIndex: Int {
-                case AAPLTextureIndexBaseColor = 0
+        public enum MGTextureIndex: Int {
+                case MGTextureIndexBaseColor = 0
         }
 
         public override init(view: MTKView, pipelineState pstate: MTLRenderPipelineState){
@@ -80,10 +80,10 @@ public class MIImageCommandEncoder: MIRenderCommandEncoder
                 let sizebuf = try Vector2u32.makeBuffer(device: dev, vectors: [ super.viewportSize ])
                 renderEncoder.setVertexBuffer(sizebuf, offset: 0, index: AAPLVertexInputIndex.AAPLVertexInputIndexViewportSize.rawValue)
 
-                // Set the texture object.  The AAPLTextureIndexBaseColor enum value corresponds
+                // Set the texture object.  The MGTextureIndexBaseColor enum value corresponds
                 ///  to the 'colorMap' argument in the 'samplingShader' function because its
-                //   texture attribute qualifier also uses AAPLTextureIndexBaseColor for its index.
-                renderEncoder.setFragmentTexture(tex, index: AAPLTextureIndex.AAPLTextureIndexBaseColor.rawValue)
+                //   texture attribute qualifier also uses MGTextureIndexBaseColor for its index.
+                renderEncoder.setFragmentTexture(tex, index: MGTextureIndex.MGTextureIndexBaseColor.rawValue)
 
                 // Draw the triangles.
                 renderEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: imgbuf.vertexCount)

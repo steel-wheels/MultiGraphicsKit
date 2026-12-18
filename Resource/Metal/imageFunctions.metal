@@ -28,8 +28,8 @@ struct RasterizerData
 // Vertex Function
 vertex RasterizerData
 imageVertexShader(uint vertexID [[ vertex_id ]],
-             constant Vertex2f *vertexArray [[ buffer(Vertex2fInputIndexVertices) ]],
-             constant vector_uint2 *viewportSizePointer  [[ buffer(Vertex2fInputIndexViewportSize) ]])
+             constant MGVertex2f *vertexArray             [[ buffer(0) ]],
+             constant vector_uint2 *viewportSizePointer [[ buffer(1) ]])
 
 {
 
@@ -60,7 +60,7 @@ imageVertexShader(uint vertexID [[ vertex_id ]],
 // Fragment function
 fragment float4
 imageFragmentShader(RasterizerData in [[stage_in]],
-               texture2d<half> colorTexture [[ texture(AAPLTextureIndexBaseColor) ]])
+               texture2d<half> colorTexture [[ texture(MGTextureIndexBaseColor) ]])
 {
     constexpr sampler textureSampler (mag_filter::linear,
                                       min_filter::linear);
