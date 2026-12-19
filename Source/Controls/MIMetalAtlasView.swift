@@ -85,13 +85,15 @@ open class MIMetalAtlasView: MIMetalView
                 do {
                         let viewpoint = MGViewPoint2D.makeViewPoint2D(viewPortSize: self.drawablePixelSize)
                         let vertices  = allocateVertices(fontAtlas: atlas)
+                        let fcolors   = allocateFontColors()
                         if vertices.count > 0 {
                                 let uniformBuf = try allocateViewPoint2DBuffer(viewPoints: [viewpoint])
                                 let vertexBuf  = try allocateVertexBuffer(vertices: vertices)
+                                let colorBuf   = try allocateFontColorBuffer(colors: fcolors)
                                 let dev    = super.device
                                 let cmdq   = try dev.makingCommandQueue()
                                 let cmdbuf = try cmdq.makingCommandBuffer()
-                                mCurrentEncoder = try encoder.allocate(commandBuffer: cmdbuf, atrasTexture: atlasTex, uniformBuffer: uniformBuf, vertexNum: vertices.count, vertexBuffer: vertexBuf)
+                                mCurrentEncoder = try encoder.allocate(commandBuffer: cmdbuf, atrasTexture: atlasTex, uniformBuffer: uniformBuf, vertexNum: vertices.count, vertexBuffer: vertexBuf, fontColorBuffer: colorBuf)
                                 cmdbuf.present(drawable)
                                 cmdbuf.commit()
                         }
@@ -146,10 +148,32 @@ open class MIMetalAtlasView: MIMetalView
                 }
                 return result
         }
-        
+
         private func allocateVertexBuffer(vertices: Array<MGVertex2f>) throws -> MTLBuffer {
                 let len = MemoryLayout<MGVertex2f>.stride * vertices.count
                 if let buf = self.device.makeBuffer(bytes: vertices, length: len, options: .storageModeShared) {
+                        return buf
+                } else {
+                        throw MIGraphicsError.objectAllocationFailure("MTLBuffer")
+                }
+        }
+
+        private func allocateFontColors() -> Array<MGFontColor> {
+                var result: Array<MGFontColor> = []
+                let tablewidth  = mConsoleText.width
+                let tableheight = mConsoleText.height
+                for y in 0..<tableheight {
+                        for x in 0..<tablewidth {
+                                let char = mConsoleText.get(row: y, column: x)
+                                result.append(char.color)
+                        }
+                }
+                return result
+        }
+
+        private func allocateFontColorBuffer(colors: Array<MGFontColor>) throws -> MTLBuffer {
+                let len = MemoryLayout<MGFontColor>.stride * colors.count
+                if let buf = self.device.makeBuffer(bytes: colors, length: len, options: .storageModeShared) {
                         return buf
                 } else {
                         throw MIGraphicsError.objectAllocationFailure("MTLBuffer")
