@@ -9,11 +9,11 @@ import MultiDataKit
 import Metal
 import Foundation
 
-public extension ViewPoint2D
+public extension MGViewPoint2D
 {
-        static func makeViewPoint2D(viewPortSize size: CGSize) -> ViewPoint2D {
+        static func makeViewPoint2D(viewPortSize size: CGSize) -> MGViewPoint2D {
                 let viewportSize: vector_uint2 = vector_uint2(UInt32(size.width), UInt32(size.height))
-                return ViewPoint2D(viewportSize: viewportSize)
+                return MGViewPoint2D(viewportSize: viewportSize)
         }
 }
 

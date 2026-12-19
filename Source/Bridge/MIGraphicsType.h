@@ -35,6 +35,15 @@ typedef struct
 
 typedef struct {
     vector_uint2 viewportSize;
-} ViewPoint2D ;
+} MGViewPoint2D ;
+
+typedef struct {
+    vector_float4       rgba;
+} MGColor;
+
+typedef struct {
+    vector_float4       foregroundColor;
+    vector_float4       backgroundColor;
+} MGFontColor;
 
 #endif /* MIGraphicsType_h */

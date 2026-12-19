@@ -23,7 +23,7 @@ open class MIMetalAtlasView: MIMetalView
         private var mPipelineState:     MTLRenderPipelineState?         = nil
         private var mFont               = NSFont.monospacedSystemFont(ofSize: 48.0, weight: .regular)
         private var mFontAtlas          : FontAtlas?    = nil
-        private var mAsciiText          = MIAsciiText(width: 1, height: 1)
+        private var mConsoleText        = MIConsoleText(width: 1, height: 1, color: MGFontColor.defaultColor)
         private var mAtlasTable         = MIAtlasTable()
         private var mAtlasTexture       : MTLTexture?                   = nil
         private var mAtlasBuffer        : MTLBuffer?                    = nil
@@ -32,7 +32,7 @@ open class MIMetalAtlasView: MIMetalView
         private var mPointSizeMargin    : CGSize                        = CGSize(width: 10.0, height: 10.0)
         private var mPixelSizeMargin    : CGSize                        = CGSize(width: 10.0, height: 10.0)
 
-        public var asciiText: MIAsciiText { get { return mAsciiText }}
+        public var consoleText: MIConsoleText { get { return mConsoleText }}
 
         public var margin: CGSize {
                 get      { return mPointSizeMargin   }
@@ -66,7 +66,7 @@ open class MIMetalAtlasView: MIMetalView
                 let width  = Int((pxsize.width  - mPixelSizeMargin.width  * 2.0) / cellSize.width)
                 let height = Int((pxsize.height - mPixelSizeMargin.height * 2.0) / cellSize.height)
                 NSLog("metal: width=\(width), height=\(height)")
-                mAsciiText.resize(width: width, height: height)
+                mConsoleText.resize(width: width, height: height)
 
                 if let cmdenc = mCommandEncoder {
                         NSLog("resize command encoder")
@@ -83,8 +83,8 @@ open class MIMetalAtlasView: MIMetalView
                         return
                 }
                 do {
-                        let viewpoint = ViewPoint2D.makeViewPoint2D(viewPortSize: self.drawablePixelSize)
-                        let vertices = allocateVertices(fontAtlas: atlas)
+                        let viewpoint = MGViewPoint2D.makeViewPoint2D(viewPortSize: self.drawablePixelSize)
+                        let vertices  = allocateVertices(fontAtlas: atlas)
                         if vertices.count > 0 {
                                 let uniformBuf = try allocateViewPoint2DBuffer(viewPoints: [viewpoint])
                                 let vertexBuf  = try allocateVertexBuffer(vertices: vertices)
@@ -106,8 +106,8 @@ open class MIMetalAtlasView: MIMetalView
                 return try MGVertex2f.makeBuffer(device: dev, vertexes: quadVertices)
         }
 
-        private func allocateViewPoint2DBuffer(viewPoints: Array<ViewPoint2D>) throws -> MTLBuffer {
-                let len = MemoryLayout<ViewPoint2D>.stride * viewPoints.count
+        private func allocateViewPoint2DBuffer(viewPoints: Array<MGViewPoint2D>) throws -> MTLBuffer {
+                let len = MemoryLayout<MGViewPoint2D>.stride * viewPoints.count
                 if let buf = self.device.makeBuffer(bytes: viewPoints, length: len, options: .storageModeShared) {
                         return buf
                 } else {
@@ -117,8 +117,8 @@ open class MIMetalAtlasView: MIMetalView
 
         private func allocateVertices(fontAtlas atlas: FontAtlas) -> Array<MGVertex2f> {
                 var result: Array<MGVertex2f> = []
-                let tablewidth  = mAsciiText.width
-                let tableheight = mAsciiText.height
+                let tablewidth  = mConsoleText.width
+                let tableheight = mConsoleText.height
                 let cellwidth   = atlas.cellSize.width
                 let cellheight  = atlas.cellSize.height
 
@@ -127,9 +127,9 @@ open class MIMetalAtlasView: MIMetalView
                         var xpos: CGFloat = mPixelSizeMargin.width
                         for x in 0..<tablewidth {
                                 /* allocate vertices */
-                                let code     = mAsciiText.get(row: y, column: x)
+                                let char = mConsoleText.get(row: y, column: x)
                                 let tblpos: CGPoint
-                                if let glyph = atlas.glyphs[code.asciiCode] {
+                                if let glyph = atlas.glyphs[char.character.code] {
                                         tblpos = glyph.drawPoint
                                 } else {
                                         NSLog("[Error] No gplyph")
