@@ -134,5 +134,23 @@ public class MIConsoleText
                         return MIConsoleCharacter.question(color: MGFontColor.defaultColor)
                 }
         }
+
+        public var foregroundColor: MGColor {
+                get {
+                        return MGColor(rgba: mColor.foregroundColor)
+                }
+                set(col){
+                        mColor.foregroundColor = col.rgba
+                }
+        }
+
+        public var backgroundColor: MGColor {
+                get {
+                        return MGColor(rgba: mColor.backgroundColor)
+                }
+                set(col){
+                        mColor.backgroundColor = col.rgba
+                }
+        }
 }
 

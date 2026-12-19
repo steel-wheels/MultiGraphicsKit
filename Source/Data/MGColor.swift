@@ -22,7 +22,7 @@ public extension MGColor
 public extension MGFontColor
 {
         static var defaultColor: MGFontColor { get {
-                return MGFontColor(foregroundColor: MGColor.white.rgba, backgroundColor: MGColor.black.rgba)
+                return MGFontColor(foregroundColor: MGColor.black.rgba, backgroundColor: MGColor.white.rgba)
         }}
 }
 

@@ -15,11 +15,13 @@ public class TextView: MIMetalAtlasView
 {
         open override func setup(frame frm: CGRect) {
                 super.setup(frame: frm)
-                super.backgroundColor = MIColor.black
         }
 
         open override func contentSizeUpdated(pointSize ptsize: CGSize, pixelSize pxsize: CGSize) {
                 super.contentSizeUpdated(pointSize: ptsize, pixelSize: pxsize)
+
+                super.backgroundColor = MIColor.green
+                super.clearColor      = MIColor.green
 
                 let console = self.consoleText
                 for x in 0..<console.width {

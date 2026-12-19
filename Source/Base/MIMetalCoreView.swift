@@ -48,6 +48,29 @@ open class MIMetalCoreView: MICoreView
                 return mMetalView.colorPixelFormat
         }}
 
+        public var clearColor: MIColor {
+                get {
+                        let src = mMetalView.clearColor
+                        return MIColor(red:   src.red,
+                                       green: src.green,
+                                       blue:  src.blue,
+                                       alpha: src.alpha)
+                }
+                set(col){
+                        mMetalView.clearColor = MTLClearColor(
+                                red:   col.redComponent,
+                                green: col.greenComponent,
+                                blue:  col.blueComponent,
+                                alpha: col.alphaComponent
+                        )
+                }
+        }
+
+        private func setClearColor(color col: MIColor) {
+
+
+        }
+
         public func setDelegate(delegate dlg: MTKViewDelegate) {
                 mMetalView.delegate = dlg
         }
