@@ -48,7 +48,17 @@ open class MIMetalCoreView: MICoreView
                 return mMetalView.colorPixelFormat
         }}
 
-        public var clearColor: MIColor {
+        open override var backgroundColor: MIColor? {
+                get { return super.backgroundColor }
+                set(colp) {
+                        super.backgroundColor = colp
+                        if let col = colp {
+                                clearColor = col
+                        }
+                }
+        }
+
+        private var clearColor: MIColor {
                 get {
                         let src = mMetalView.clearColor
                         return MIColor(red:   src.red,
@@ -57,18 +67,21 @@ open class MIMetalCoreView: MICoreView
                                        alpha: src.alpha)
                 }
                 set(col){
-                        mMetalView.clearColor = MTLClearColor(
-                                red:   col.redComponent,
-                                green: col.greenComponent,
-                                blue:  col.blueComponent,
-                                alpha: col.alphaComponent
-                        )
+                        #if os(OSX)
+                        if let rgb = col.usingColorSpace(.deviceRGB) {
+                                mMetalView.clearColor = MTLClearColor(
+                                        red:   rgb.redComponent,
+                                        green: rgb.greenComponent,
+                                        blue:  rgb.blueComponent,
+                                        alpha: rgb.alphaComponent
+                                )
+                        } else {
+                                NSLog("[Error] \(self) Failed to get RGB")
+                        }
+                        #else
+                        NSLog("[Error] \(self) Not supported")
+                        #endif
                 }
-        }
-
-        private func setClearColor(color col: MIColor) {
-
-
         }
 
         public func setDelegate(delegate dlg: MTKViewDelegate) {

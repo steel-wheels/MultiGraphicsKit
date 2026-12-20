@@ -9,8 +9,8 @@
 /* Begin PBXBuildFile section */
 		0507438D30768501006DF33C /* MILibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0507438C30768501006DF33C /* MILibrary.swift */; };
 		0507438E30768501006DF33C /* MILibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0507438C30768501006DF33C /* MILibrary.swift */; };
-		050A569430D6886500CDE472 /* MGColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050A569330D6886500CDE472 /* MGColor.swift */; };
-		050A569530D6886500CDE472 /* MGColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050A569330D6886500CDE472 /* MGColor.swift */; };
+		050A569430D6886500CDE472 /* MIColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050A569330D6886500CDE472 /* MIColor.swift */; };
+		050A569530D6886500CDE472 /* MIColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050A569330D6886500CDE472 /* MIColor.swift */; };
 		050F5A8C30956F76002E4DBF /* MIVertexData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050F5A8B30956F76002E4DBF /* MIVertexData.swift */; };
 		050F5A8D30956F76002E4DBF /* MIVertexData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050F5A8B30956F76002E4DBF /* MIVertexData.swift */; };
 		0515505C30D03942008C6739 /* MIViewPointData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0515505B30D03942008C6739 /* MIViewPointData.swift */; };
@@ -136,7 +136,7 @@
 
 /* Begin PBXFileReference section */
 		0507438C30768501006DF33C /* MILibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MILibrary.swift; sourceTree = "<group>"; };
-		050A569330D6886500CDE472 /* MGColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGColor.swift; sourceTree = "<group>"; };
+		050A569330D6886500CDE472 /* MIColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIColor.swift; sourceTree = "<group>"; };
 		050F5A8B30956F76002E4DBF /* MIVertexData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIVertexData.swift; sourceTree = "<group>"; };
 		051332953055848B00C902D2 /* MultiGraphicsKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MultiGraphicsKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		0515505B30D03942008C6739 /* MIViewPointData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIViewPointData.swift; sourceTree = "<group>"; };
@@ -411,7 +411,7 @@
 				050F5A8B30956F76002E4DBF /* MIVertexData.swift */,
 				0515505B30D03942008C6739 /* MIViewPointData.swift */,
 				059FC11C30AC80CA009B90E3 /* MIAtlasTable.swift */,
-				050A569330D6886500CDE472 /* MGColor.swift */,
+				050A569330D6886500CDE472 /* MIColor.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -721,7 +721,7 @@
 				056D6448305D86A400FF3C12 /* vectorFunctions.metal in Sources */,
 				05AD1D8430826E8E007ACAEC /* MICommandQueue.swift in Sources */,
 				05D098F030A82C3500F5C008 /* MIGraphicsError.swift in Sources */,
-				050A569530D6886500CDE472 /* MGColor.swift in Sources */,
+				050A569530D6886500CDE472 /* MIColor.swift in Sources */,
 				05CEE38A3056156300E42808 /* MIMetalView.swift in Sources */,
 				05CAFE8830A94AD700B5C89D /* MICommandEncoder.swift in Sources */,
 				05CAFE8530A93C5000B5C89D /* MIPinelineState.swift in Sources */,
@@ -765,7 +765,7 @@
 				056D6449305D86A400FF3C12 /* vectorFunctions.metal in Sources */,
 				05AD1D8530826E8E007ACAEC /* MICommandQueue.swift in Sources */,
 				05CEE3893056156300E42808 /* MIMetalView.swift in Sources */,
-				050A569430D6886500CDE472 /* MGColor.swift in Sources */,
+				050A569430D6886500CDE472 /* MIColor.swift in Sources */,
 				05D098EF30A82C3500F5C008 /* MIGraphicsError.swift in Sources */,
 				05CAFE8930A94AD700B5C89D /* MICommandEncoder.swift in Sources */,
 				05CAFE8630A93C5000B5C89D /* MIPinelineState.swift in Sources */,

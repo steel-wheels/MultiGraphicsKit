@@ -56,11 +56,6 @@ open class MIMetalView: MIInterfaceView, MTKViewDelegate
                 return metalView.colorPixelFormat
         }}
 
-        public var clearColor: MIColor {
-                get      { return metalCoreView().clearColor }
-                set(col) { metalCoreView().clearColor = col }
-        }
-
         public func setNeedsDisplay(_ needs: Bool) {
                 let coreview = metalCoreView()
                 coreview.setNeedsDisplay(needs)
