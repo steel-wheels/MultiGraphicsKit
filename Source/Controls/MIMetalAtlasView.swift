@@ -23,7 +23,7 @@ open class MIMetalAtlasView: MIMetalView
         private var mPipelineState:     MTLRenderPipelineState?         = nil
         private var mFont               = NSFont.monospacedSystemFont(ofSize: 48.0, weight: .regular)
         private var mFontAtlas          : FontAtlas?    = nil
-        private var mConsoleText        = MIConsoleText(width: 1, height: 1, color: MGFontColor.defaultColor)
+        private var mConsoleText        = MIConsoleText(width: 1, height: 1)
         private var mAtlasTable         = MIAtlasTable()
         private var mAtlasTexture       : MTLTexture?                   = nil
         private var mAtlasBuffer        : MTLBuffer?                    = nil

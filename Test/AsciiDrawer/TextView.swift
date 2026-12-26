@@ -23,20 +23,22 @@ public class TextView: MIMetalAtlasView
                 super.backgroundColor = MIColor.blue
 
                 let console = self.consoleText
-                console.foregroundColor = .green
-                console.backgroundColor = .black
+                console.set(backgroundColor: MGColor.black)
+
+                let fontcolor = MGFontColor.from(foregroundColor: MIColor.green,
+                                                 backgroundColor: MIColor.black)
 
                 for x in 0..<console.width {
                         for y in 0..<console.height {
-                                console.put(row: y, column: x, character: "-")
+                                console.put(row: y, column: x, character: "-", color: fontcolor)
                         }
                 }
 
-                console.put(row: 0, column: 0, character: "H")
-                console.put(row: 0, column: 1, character: "e")
-                console.put(row: 0, column: 2, character: "l")
-                console.put(row: 0, column: 3, character: "l")
-                console.put(row: 0, column: 4, character: "o")
+                console.put(row: 0, column: 0, character: "H", color: fontcolor)
+                console.put(row: 0, column: 1, character: "e", color: fontcolor)
+                console.put(row: 0, column: 2, character: "l", color: fontcolor)
+                console.put(row: 0, column: 3, character: "l", color: fontcolor)
+                console.put(row: 0, column: 4, character: "o", color: fontcolor)
         }
 }
 

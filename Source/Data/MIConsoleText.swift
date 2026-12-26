@@ -6,7 +6,13 @@
  */
 
 import MultiDataKit
+import MultiUIKit
 import Foundation
+#if os(OSX)
+import  AppKit
+#else   // os(OSX)
+import  UIKit
+#endif  // os(OSX)
 
 public struct MIConsoleCharacter
 {
@@ -73,10 +79,10 @@ public class MIConsoleLine
         }
 }
 
-public class MIConsoleText
+open class MIConsoleText
 {
         private var mLines:             Array<MIConsoleLine>
-        private var mColor:             MGFontColor
+        private var mDefaultColor:      MGFontColor
 
         public var width: Int { get {
                 if mLines.count > 0 {
@@ -88,12 +94,17 @@ public class MIConsoleText
 
         public var height: Int { get { return mLines.count }}
 
-        public init(width: Int, height: Int, color col: MGFontColor) {
-                mLines = []
-                mColor = col
+        public init(width: Int, height: Int) {
+                mLines          = []
+                mDefaultColor   = MGFontColor(foregroundColor: MGColor.black.rgba,
+                                              backgroundColor: MGColor.black.rgba)
                 for _ in 0..<height {
-                        mLines.append(MIConsoleLine(width: width, color: col))
+                        mLines.append(MIConsoleLine(width: width, color: mDefaultColor))
                 }
+        }
+
+        public func set(backgroundColor bgcol: MGColor) {
+                mDefaultColor = MGFontColor(foregroundColor: bgcol.rgba, backgroundColor: bgcol.rgba)
         }
 
         public func resize(width newwidth:Int, height newheight: Int) {
@@ -101,7 +112,7 @@ public class MIConsoleText
                         resize(width: newwidth)
                         let delta = newheight - mLines.count // > 0
                         for _ in 0..<delta {
-                                mLines.append(MIConsoleLine(width: newwidth, color: mColor))
+                                mLines.append(MIConsoleLine(width: newwidth, color: mDefaultColor))
                         }
                 } else if newheight < mLines.count {
                         let delta = mLines.count - newheight // > 0
@@ -114,13 +125,13 @@ public class MIConsoleText
 
         private func resize(width newwidth:Int) {
                 for line in mLines {
-                        line.resize(width: newwidth, color: mColor)
+                        line.resize(width: newwidth, color: mDefaultColor)
                 }
         }
 
-        public func put(row: Int, column: Int, character c: Character) {
+        public func put(row: Int, column: Int, character c: Character, color col: MGFontColor) {
                 if row < mLines.count {
-                        mLines[row].put(column: column, character: MIConsoleCharacter(character: c, color: mColor))
+                        mLines[row].put(column: column, character: MIConsoleCharacter(character: c, color: col))
                 } else {
                         NSLog("\(MIConsoleText.self): Row overflow")
                 }
@@ -132,24 +143,6 @@ public class MIConsoleText
                 } else {
                         NSLog("\(MIConsoleText.self): Row overflow")
                         return MIConsoleCharacter.question(color: MGFontColor.defaultColor)
-                }
-        }
-
-        public var foregroundColor: MGColor {
-                get {
-                        return MGColor(rgba: mColor.foregroundColor)
-                }
-                set(col){
-                        mColor.foregroundColor = col.rgba
-                }
-        }
-
-        public var backgroundColor: MGColor {
-                get {
-                        return MGColor(rgba: mColor.backgroundColor)
-                }
-                set(col){
-                        mColor.backgroundColor = col.rgba
                 }
         }
 }
