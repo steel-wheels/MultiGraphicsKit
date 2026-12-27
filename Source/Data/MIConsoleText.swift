@@ -57,6 +57,13 @@ public class MIConsoleLine
                 }
         }
 
+        public func put(line srcline: MIConsoleLine){
+                let width = min(mLine.count, srcline.mLine.count)
+                for w in 0..<width {
+                        mLine[w] = srcline.mLine[w]
+                }
+        }
+
         public func get(column col: Int) -> MIConsoleCharacter {
                 if col < mLine.count {
                         return mLine[col]
@@ -64,6 +71,14 @@ public class MIConsoleLine
                         NSLog("\(MIConsoleLine.self): Column overflow")
                         return MIConsoleCharacter.question(color: MGFontColor.defaultColor)
                 }
+        }
+
+        public func toString() -> String {
+                var result: String = "\""
+                for c in mLine {
+                        result += String(c.character.character)
+                }
+                return result + "\""
         }
 
         public func resize(width newwidth: Int, color col: MGFontColor) {
@@ -107,7 +122,15 @@ open class MIConsoleText
                 mDefaultColor = MGFontColor(foregroundColor: bgcol.rgba, backgroundColor: bgcol.rgba)
         }
 
-        public func resize(width newwidth:Int, height newheight: Int) {
+        public func toString() -> String {
+                var result: String = ""
+                for line in mLines {
+                        result += line.toString() + "\n"
+                }
+                return result
+        }
+
+        open func resize(width newwidth:Int, height newheight: Int) {
                 if newheight > mLines.count {
                         resize(width: newwidth)
                         let delta = newheight - mLines.count // > 0
@@ -143,6 +166,14 @@ open class MIConsoleText
                 } else {
                         NSLog("\(MIConsoleText.self): Row overflow")
                         return MIConsoleCharacter.question(color: MGFontColor.defaultColor)
+                }
+        }
+
+        public func line(at row: Int) -> MIConsoleLine? {
+                if row < mLines.count {
+                        return mLines[row]
+                } else {
+                        return nil
                 }
         }
 }
