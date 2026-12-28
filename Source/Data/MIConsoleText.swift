@@ -49,11 +49,11 @@ public class MIConsoleLine
 
         public var width: Int { get { return mLine.count }}
 
-        public func put(column col: Int, character c: MIConsoleCharacter) {
-                if col < mLine.count {
-                        mLine[col] = c
+        public func put(x: Int, character c: MIConsoleCharacter) {
+                if x < mLine.count {
+                        mLine[x] = c
                 } else {
-                        NSLog("\(MIConsoleLine.self): Column overflow")
+                        NSLog("\(MIConsoleLine.self): Horizontal overflow")
                 }
         }
 
@@ -64,11 +64,18 @@ public class MIConsoleLine
                 }
         }
 
-        public func get(column col: Int) -> MIConsoleCharacter {
-                if col < mLine.count {
-                        return mLine[col]
+        public func put(characters srcchars: Array<MIConsoleCharacter>){
+                let width = min(mLine.count, srcchars.count)
+                for w in 0..<width {
+                        mLine[w] = srcchars[w]
+                }
+        }
+
+        public func get(x: Int) -> MIConsoleCharacter {
+                if x < mLine.count {
+                        return mLine[x]
                 } else {
-                        NSLog("\(MIConsoleLine.self): Column overflow")
+                        NSLog("\(MIConsoleLine.self): Horizontal overflow")
                         return MIConsoleCharacter.question(color: MGFontColor.defaultColor)
                 }
         }
@@ -152,26 +159,34 @@ open class MIConsoleText
                 }
         }
 
-        public func put(row: Int, column: Int, character c: Character, color col: MGFontColor) {
-                if row < mLines.count {
-                        mLines[row].put(column: column, character: MIConsoleCharacter(character: c, color: col))
+        public func put(x: Int, y: Int, character c: Character, color col: MGFontColor) {
+                if y < mLines.count {
+                        mLines[y].put(x: x, character: MIConsoleCharacter(character: c, color: col))
                 } else {
                         NSLog("\(MIConsoleText.self): Row overflow")
                 }
         }
 
-        public func get(row: Int, column: Int) -> MIConsoleCharacter {
-                if row < mLines.count {
-                        return mLines[row].get(column: column)
+        public func put(y: Int, characters chars: Array<MIConsoleCharacter>) {
+                if y < mLines.count {
+                        mLines[y].put(characters: chars)
                 } else {
                         NSLog("\(MIConsoleText.self): Row overflow")
+                }
+        }
+
+        public func get(x: Int, y: Int) -> MIConsoleCharacter {
+                if y < mLines.count {
+                        return mLines[y].get(x: x)
+                } else {
+                        NSLog("\(MIConsoleText.self): Vertical overflow")
                         return MIConsoleCharacter.question(color: MGFontColor.defaultColor)
                 }
         }
 
-        public func line(at row: Int) -> MIConsoleLine? {
-                if row < mLines.count {
-                        return mLines[row]
+        public func line(at y: Int) -> MIConsoleLine? {
+                if y < mLines.count {
+                        return mLines[y]
                 } else {
                         return nil
                 }

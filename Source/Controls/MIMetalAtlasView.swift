@@ -129,7 +129,7 @@ open class MIMetalAtlasView: MIMetalView
                         var xpos: CGFloat = mPixelSizeMargin.width
                         for x in 0..<tablewidth {
                                 /* allocate vertices */
-                                let char = mConsoleText.get(row: y, column: x)
+                                let char = mConsoleText.get(x: x, y: y)
                                 let tblpos: CGPoint
                                 if let glyph = atlas.glyphs[char.character.code] {
                                         tblpos = glyph.drawPoint
@@ -164,7 +164,7 @@ open class MIMetalAtlasView: MIMetalView
                 let tableheight = mConsoleText.height
                 for y in 0..<tableheight {
                         for x in 0..<tablewidth {
-                                let char = mConsoleText.get(row: y, column: x)
+                                let char = mConsoleText.get(x: x, y: y)
                                 result.append(char.color)
                         }
                 }

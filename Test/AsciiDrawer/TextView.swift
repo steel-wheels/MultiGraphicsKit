@@ -30,15 +30,15 @@ public class TextView: MIMetalAtlasView
 
                 for x in 0..<console.width {
                         for y in 0..<console.height {
-                                console.put(row: y, column: x, character: "-", color: fontcolor)
+                                console.put(x: x, y: y, character: "-", color: fontcolor)
                         }
                 }
 
-                console.put(row: 0, column: 0, character: "H", color: fontcolor)
-                console.put(row: 0, column: 1, character: "e", color: fontcolor)
-                console.put(row: 0, column: 2, character: "l", color: fontcolor)
-                console.put(row: 0, column: 3, character: "l", color: fontcolor)
-                console.put(row: 0, column: 4, character: "o", color: fontcolor)
+                console.put(x: 0, y: 0, character: "H", color: fontcolor)
+                console.put(x: 1, y: 1, character: "e", color: fontcolor)
+                console.put(x: 2, y: 2, character: "l", color: fontcolor)
+                console.put(x: 3, y: 3, character: "l", color: fontcolor)
+                console.put(x: 4, y: 4, character: "o", color: fontcolor)
         }
 }
 
