@@ -159,6 +159,14 @@ open class MIConsoleText
                 }
         }
 
+        public func put(x: Int, y: Int, character c: MIConsoleCharacter) {
+                if y < mLines.count {
+                        mLines[y].put(x: x, character: c)
+                } else {
+                        NSLog("\(MIConsoleText.self): Row overflow")
+                }
+        }
+
         public func put(x: Int, y: Int, character c: Character, color col: MGFontColor) {
                 if y < mLines.count {
                         mLines[y].put(x: x, character: MIConsoleCharacter(character: c, color: col))
